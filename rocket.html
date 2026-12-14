@@ -3,249 +3,252 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b0819">
-<title>BetA | Rocket</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rocket Space</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
- background:#090716;color:#fff;font-family:Tahoma,Arial;
- min-height:100vh;padding:18px 14px 35px;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-header{
- max-width:650px;margin:auto;display:flex;
- justify-content:space-between;align-items:center;
- padding:12px 4px 22px;
+
+body {
+  background: #050514;
+  color: white;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  height: 100vh;
 }
-.logo{
- font-size:29px;font-weight:900;
- background:linear-gradient(90deg,#a77aff,#35caff);
- color:transparent;background-clip:text;
+
+.game {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 100%, #22205a 0%, transparent 55%),
+    linear-gradient(180deg, #050514, #11102d 70%, #09091c);
 }
-.back{color:#c6b5ff;text-decoration:none;font-size:13px}
-.container{max-width:650px;margin:auto}
-.panel{
- background:linear-gradient(145deg,#19122f,#100d20);
- border:1px solid #39285d;border-radius:22px;
- padding:18px;margin-bottom:16px;
+
+.stars {
+  position: absolute;
+  inset: -100% 0 0;
+  background-image:
+    radial-gradient(2px 2px at 20% 20%, white 99%, transparent),
+    radial-gradient(1px 1px at 70% 30%, #b9d8ff 99%, transparent),
+    radial-gradient(2px 2px at 40% 60%, white 99%, transparent),
+    radial-gradient(1px 1px at 85% 80%, white 99%, transparent),
+    radial-gradient(2px 2px at 10% 90%, #a9a0ff 99%, transparent);
+  background-size: 180px 180px;
+  animation: starsMove 4s linear infinite;
 }
-.topline{display:flex;justify-content:space-between;align-items:center}
-.small{font-size:11px;color:#a89cbd}
-.status{font-size:11px;color:#9b82ff}
-.screen{
- height:350px;margin-top:17px;border-radius:17px;
- position:relative;overflow:hidden;
- background:
- radial-gradient(ellipse at 50% 110%,#39206d 0,transparent 58%),
- linear-gradient(160deg,#11152d,#090d1b);
- border:1px solid #302c59;
+
+.stars.second {
+  opacity: 0.5;
+  background-size: 260px 260px;
+  animation-duration: 7s;
 }
-.stars{
- position:absolute;inset:0;
- background-image:
- radial-gradient(2px 2px at 15% 20%,#fff,transparent),
- radial-gradient(2px 2px at 75% 30%,#aaaaff,transparent),
- radial-gradient(2px 2px at 45% 60%,#fff,transparent),
- radial-gradient(1px 1px at 85% 75%,#fff,transparent),
- radial-gradient(2px 2px at 30% 80%,#aaaaff,transparent);
+
+@keyframes starsMove {
+  from { transform: translateY(0); }
+  to { transform: translateY(50%); }
 }
-.multiplier{
- position:absolute;top:36%;left:0;right:0;
- text-align:center;font-size:51px;font-weight:900;
- text-shadow:0 0 25px #9a65ff;z-index:2;
+
+.glow {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: #5439ff;
+  filter: blur(120px);
+  opacity: 0.2;
+  left: 50%;
+  top: 35%;
+  transform: translate(-50%, -50%);
 }
-.message{
- position:absolute;top:58%;left:0;right:0;
- text-align:center;font-size:12px;color:#b9aed3;z-index:2;
+
+.rocket {
+  position: absolute;
+  left: 50%;
+  bottom: 22%;
+  font-size: 75px;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 0 18px #8b75ff);
+  z-index: 5;
 }
-.rocket{
- position:absolute;left:15%;bottom:16%;
- font-size:48px;z-index:3;
- filter:drop-shadow(0 0 13px #8d5cff);
- transform:rotate(-30deg);
+
+.flame {
+  position: absolute;
+  width: 17px;
+  height: 65px;
+  left: 50%;
+  top: 78%;
+  transform: translateX(-50%);
+  background: linear-gradient(to bottom, #fff, #8d7bff, #ff8b32, transparent);
+  border-radius: 50%;
+  filter: blur(5px);
+  animation: flame 0.12s infinite alternate;
 }
-.trail{
- position:absolute;left:10%;bottom:13%;
- width:75px;height:7px;border-radius:50%;
- background:#8b4fff;filter:blur(9px);
- transform:rotate(-30deg);
+
+@keyframes flame {
+  from { height: 48px; opacity: 0.8; }
+  to { height: 72px; opacity: 1; }
 }
-.running .rocket{animation:fly 2s ease-in-out infinite alternate}
-@keyframes fly{
- from{left:12%;bottom:13%}
- to{left:70%;bottom:70%}
+
+.panel {
+  position: absolute;
+  z-index: 10;
+  top: 25px;
+  left: 20px;
+  right: 20px;
+  text-align: center;
 }
-.crashed .rocket{animation:none;opacity:.2}
-.action{
- width:100%;margin-top:16px;border:0;border-radius:14px;
- padding:16px;color:white;font-size:15px;font-weight:bold;
- background:linear-gradient(100deg,#7443e8,#258ce8);
- cursor:pointer;
+
+.logo {
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  color: #b5a6ff;
+  text-shadow: 0 0 18px #684bff;
 }
-.action:disabled{opacity:.5}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
-.control{background:#171229;border:1px solid #3c2b60;padding:15px;border-radius:15px}
-.control label{display:block;color:#a99bbb;font-size:11px;margin-bottom:10px}
-.control strong{font-size:16px}
-.history{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.result{border-radius:20px;padding:8px 12px;background:#251b39;color:#bca5ff;font-size:11px}
-footer{text-align:center;color:#756b89;font-size:10px;margin-top:18px}
+
+.status {
+  margin-top: 15px;
+  font-size: 15px;
+  color: #c5c3e8;
+}
+
+.countdown {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 90px;
+  font-weight: bold;
+  color: white;
+  text-shadow: 0 0 35px #866aff;
+  background: #05051455;
+}
+
+.restart {
+  position: absolute;
+  z-index: 20;
+  bottom: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 1px solid #8a72ff;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #5135c9, #302078);
+  color: white;
+  padding: 14px 35px;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 0 25px #5439ff55;
+}
+
+.restart:active {
+  transform: translateX(-50%) scale(.96);
+}
 </style>
 </head>
+
 <body>
+<div class="game">
 
-<header>
- <div class="logo">BetA.</div>
- <a href="index.html" class="back">← بازگشت به خانه</a>
-</header>
+  <div class="stars"></div>
+  <div class="stars second"></div>
+  <div class="glow"></div>
 
-<main class="container">
- <section class="panel">
-  <div class="topline">
-   <strong>🚀 ROCKET</strong>
-   <span class="status" id="status">آماده شروع</span>
+  <div class="panel">
+    <div class="logo">ROCKET SPACE</div>
+    <div class="status" id="status">در حال آماده‌سازی...</div>
   </div>
 
-  <div class="screen" id="screen">
-   <div class="stars"></div>
-   <div class="multiplier" id="multiplier">1.00x</div>
-   <div class="message" id="message">آماده پرواز؟</div>
-   <div class="trail"></div>
-   <div class="rocket" id="rocket">🚀</div>
+  <div class="rocket" id="rocket">
+    🚀
+    <div class="flame"></div>
   </div>
 
-  <button class="action" id="start">شروع بازی</button>
+  <div class="countdown" id="countdown">3</div>
 
-  <div class="controls">
-   <div class="control">
-    <label>ضریب فعلی</label>
-    <strong id="current">1.00x</strong>
-   </div>
-   <div class="control">
-    <label>تعداد دورها</label>
-    <strong id="rounds">0</strong>
-   </div>
-  </div>
- </section>
+  <button class="restart" onclick="restart()">شروع دوباره</button>
 
- <section class="panel">
-  <div class="topline">
-   <strong>📊 تاریخچه نتایج</strong>
-   <span class="small">آخرین دورها</span>
-  </div>
-  <div class="history" id="history">
-   <span class="small">هنوز نتیجه‌ای ثبت نشده است.</span>
-  </div>
- </section>
-
- <footer>
-  BetA Rocket · نسخه واقعی و دارای ارزش مالی و واریز و برداشت رمز ارزی
- </footer>
-</main>
+</div>
 
 <script>
-const $ = id => document.getElementById(id);
-
-let running = false;
-let timer = null;
-let countdownTimer = null;
+let timer;
+let animationFrame;
 let startTime = 0;
-let crashAt = 1;
-let rounds = 0;
-let history = [];
-let autoStart = false;
+let running = false;
 
-function newRound() {
- if (running) return;
+const countdown = document.getElementById("countdown");
+const statusText = document.getElementById("status");
+const rocket = document.getElementById("rocket");
 
- running = true;
- startTime = performance.now();
+function startCountdown() {
+  let number = 3;
+  countdown.style.display = "flex";
+  countdown.textContent = number;
+  statusText.textContent = "آماده پرواز شو...";
 
- const r = Math.random();
- crashAt = 1 + Math.pow(r, 2.2) * 9;
+  clearInterval(timer);
 
- $("status").textContent = "در حال پرواز";
- $("message").textContent = "پرواز ادامه دارد...";
- $("start").disabled = true;
- $("start").textContent = "پرواز خودکار فعال است";
- $("screen").classList.add("running");
- $("screen").classList.remove("crashed");
+  timer = setInterval(() => {
+    number--;
 
- function update(now) {
+    if (number > 0) {
+      countdown.textContent = number;
+    } else {
+      clearInterval(timer);
+      countdown.style.display = "none";
+      startFlight();
+    }
+  }, 1000);
+}
+
+function startFlight() {
+  running = true;
+  startTime = performance.now();
+  statusText.textContent = "موشک در حال پرواز است 🚀";
+  animate();
+}
+
+function animate(now) {
   if (!running) return;
 
-  const seconds = (now - startTime) / 1000;
+  const elapsed = (now - startTime) / 1000;
 
-  // رشد سریع و نرم ضریب
-  const multiplier = Math.exp(seconds * 0.231);
+  // حرکت نرم و یکنواخت نمایشی
+  const distance = elapsed * 55;
 
-  if (multiplier >= crashAt) {
-   finishRound(crashAt);
-   return;
-  }
+  // موشک ثابت می‌ماند و محیط به سمت پایین حرکت می‌کند
+  rocket.style.bottom = (22 + Math.min(elapsed * 0.5, 8)) + "%";
 
-  $("multiplier").textContent = multiplier.toFixed(2) + "x";
-  $("current").textContent = multiplier.toFixed(2) + "x";
+  document.querySelector(".stars").style.backgroundPositionY =
+    (distance % 180) + "px";
 
-  timer = requestAnimationFrame(update);
- }
+  document.querySelector(".stars.second").style.backgroundPositionY =
+    (distance * 0.65 % 260) + "px";
 
- timer = requestAnimationFrame(update);
+  animationFrame = requestAnimationFrame(animate);
 }
 
-function finishRound(value) {
- running = false;
- cancelAnimationFrame(timer);
+function restart() {
+  running = false;
+  cancelAnimationFrame(animationFrame);
+  clearInterval(timer);
 
- $("screen").classList.remove("running");
- $("screen").classList.add("crashed");
+  rocket.style.bottom = "22%";
+  document.querySelector(".stars").style.backgroundPositionY = "0px";
+  document.querySelector(".stars.second").style.backgroundPositionY = "0px";
 
- $("status").textContent = "پایان پرواز";
- $("message").textContent = "دور بعدی به‌زودی شروع می‌شود";
- $("multiplier").textContent = value.toFixed(2) + "x";
- $("current").textContent = value.toFixed(2) + "x";
-
- rounds++;
- $("rounds").textContent = rounds;
-
- history.unshift(value);
- history = history.slice(0, 12);
-
- $("history").innerHTML = history.map(x =>
-  `<span class="result">${x.toFixed(2)}x</span>`
- ).join("");
-
- $("start").disabled = true;
-
- if (autoStart) countdown(3);
+  startCountdown();
 }
 
-function countdown(seconds) {
- let remaining = seconds;
-
- $("status").textContent = "آماده‌سازی دور بعد";
- $("multiplier").textContent = remaining;
- $("message").textContent = "شروع دور بعدی...";
-
- countdownTimer = setInterval(() => {
-  remaining--;
-
-  if (remaining > 0) {
-   $("multiplier").textContent = remaining;
-  } else {
-   clearInterval(countdownTimer);
-   newRound();
-  }
- }, 1000);
-}
-
-$("start").addEventListener("click", () => {
- if (running) return;
- autoStart = true;
- clearInterval(countdownTimer);
- newRound();
-});
+startCountdown();
 </script>
-
 </body>
 </html>
