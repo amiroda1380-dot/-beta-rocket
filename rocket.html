@@ -3,187 +3,154 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BetA Rocket</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BetA | Rocket</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;min-height:100vh;overflow:hidden;
- background:radial-gradient(ellipse at 50% 100%,#24205b,#090b20 65%,#030510);
- color:white;font-family:Tahoma,Arial;
+ margin:0;background:#090715;color:white;
+ font-family:Tahoma,Arial,sans-serif;
+ padding:25px 16px;
 }
-.top{
- position:absolute;top:20px;right:20px;left:20px;
- display:flex;justify-content:space-between;align-items:center;
- z-index:5
+header{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:38px;
 }
-.logo{font-size:23px;font-weight:900;color:#b9a2ff}
-.status{color:#b8b6d9;font-size:12px}
-.panel{
- position:absolute;top:90px;left:50%;transform:translateX(-50%);
- text-align:center;z-index:5;width:90%
+.logo{font-size:30px;font-weight:bold;color:#a78bfa}
+.back{color:#c6b6ff;text-decoration:none;font-size:13px}
+.card{
+ max-width:650px;margin:auto;padding:25px;
+ border:1px solid #39305b;border-radius:30px;
+ background:linear-gradient(145deg,#19142b,#100e20);
+ box-shadow:0 15px 50px #0005;
 }
-.timer{font-size:48px;font-weight:900;color:#fff;text-shadow:0 0 25px #8c62ff}
-.subtitle{font-size:13px;color:#aaa9d2;margin-top:8px}
-.scene{position:absolute;inset:0;overflow:hidden}
+.cardhead{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:25px;
+}
+.cardhead h2{font-size:21px}
+.muted{color:#a49bbd;font-size:13px}
+.screen{
+ height:460px;max-height:58vh;min-height:350px;
+ position:relative;overflow:hidden;
+ border:1px solid #373052;border-radius:28px;
+ background:radial-gradient(ellipse at 50% 90%,#332064,#111329 60%,#0b1021);
+}
 .stars{
  position:absolute;inset:-100% 0 0;
  background-image:
  radial-gradient(2px 2px at 20px 30px,#fff,transparent),
- radial-gradient(2px 2px at 100px 150px,#b8a2ff,transparent),
- radial-gradient(1px 1px at 200px 80px,#fff,transparent),
- radial-gradient(2px 2px at 300px 240px,#fff,transparent),
- radial-gradient(1px 1px at 80px 350px,#aaaaff,transparent);
+ radial-gradient(2px 2px at 130px 160px,#b8a2ff,transparent),
+ radial-gradient(1px 1px at 250px 80px,#fff,transparent),
+ radial-gradient(2px 2px at 310px 260px,#fff,transparent);
  background-size:350px 400px;
- animation:stars 9s linear infinite;
- opacity:.8
+ animation:stars 8s linear infinite;
 }
 @keyframes stars{to{transform:translateY(400px)}}
-.planet{
- position:absolute;width:230px;height:230px;border-radius:50%;
- top:55%;left:-100px;
- background:radial-gradient(circle at 35% 30%,#8270c9,#30245f 55%,#11112d);
- box-shadow:0 0 65px #7655ff55;
+.glow{
+ position:absolute;width:220px;height:220px;
+ border-radius:50%;background:#7c3aed;
+ filter:blur(100px);opacity:.28;
+ left:25%;bottom:-90px;
+}
+#number{
+ position:absolute;top:24%;width:100%;
+ text-align:center;font-size:clamp(35px,10vw,65px);
+ font-weight:bold;text-shadow:0 0 28px #a78bfa;
+}
+#message{
+ position:absolute;top:43%;width:100%;
+ text-align:center;color:#c6bbdc;font-size:14px;
 }
 .rocket{
- position:absolute;left:50%;top:53%;
- transform:translate(-50%,-50%) rotate(-12deg);
- width:90px;height:180px;
- filter:drop-shadow(0 0 18px #9a7aff);
+ position:absolute;left:25%;bottom:16%;
+ font-size:76px;
+ filter:drop-shadow(0 0 20px #a78bfa);
+ transform:rotate(-35deg);
+ animation:fly 3s ease-in-out infinite alternate;
 }
-.bodyrocket{
- position:absolute;left:25px;top:15px;width:40px;height:115px;
- background:linear-gradient(90deg,#777caa,#fff 40%,#c6c9f0 70%,#666b9c);
- border-radius:50% 50% 35% 35%;
+@keyframes fly{
+ from{translate:0 0}
+ to{translate:25px -65px}
 }
-.nose{
- position:absolute;top:0;left:25px;
- width:40px;height:48px;
- background:linear-gradient(90deg,#7774c9,#fff,#8d7aff);
- border-radius:50% 50% 0 0;
+.stats{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:16px;margin-top:24px;
 }
-.window{
- position:absolute;top:58px;left:35px;width:20px;height:20px;
- border-radius:50%;background:#50dfff;border:4px solid #34365e;
- box-shadow:0 0 18px #42dfff;
+.stat{
+ background:#191429;border:1px solid #393052;
+ border-radius:22px;padding:22px 15px;
 }
-.fin{
- position:absolute;top:105px;width:27px;height:48px;
- background:linear-gradient(90deg,#5741b8,#a78bff);
+.stat span{color:#a49bbd;font-size:13px}
+.stat strong{display:block;font-size:23px;margin-top:17px}
+.footer{
+ text-align:center;color:#77708f;font-size:11px;
+ margin-top:25px;
 }
-.fin.left{left:5px;clip-path:polygon(100% 0,100% 100%,0 100%)}
-.fin.right{right:5px;clip-path:polygon(0 0,100% 100%,0 100%)}
-.flame{
- position:absolute;top:125px;left:31px;width:28px;height:65px;
- background:linear-gradient(#fff,#62eaff 25%,#8c55ff 65%,transparent);
- clip-path:polygon(15% 0,85% 0,100% 45%,50% 100%,0 45%);
- filter:drop-shadow(0 0 15px #8b5cff);
- animation:flame .12s infinite alternate;
-}
-@keyframes flame{to{transform:scaleY(.7) scaleX(.8)}}
-.hud{
- position:absolute;bottom:35px;left:20px;right:20px;
- padding:17px;border:1px solid #8b72ff55;
- border-radius:18px;background:#171534aa;
- backdrop-filter:blur(12px);text-align:center;
-}
-.hud small{color:#aaa9d2}
-.hud strong{display:block;font-size:19px;margin-top:9px;color:#bba8ff}
-.particle{
- position:absolute;width:4px;height:4px;border-radius:50%;
- background:#b9a2ff;box-shadow:0 0 12px #9d7aff;
- animation:rise 2s linear infinite;
-}
-@keyframes rise{from{transform:translateY(0);opacity:0}
-20%{opacity:1}to{transform:translateY(-260px);opacity:0}}
 </style>
 </head>
 <body>
-<div class="top">
- <div class="logo">BetA 🚀</div>
- <div class="status">ROCKET EXPERIENCE</div>
-</div>
+<header>
+ <a class="back" href="index.html">← بازگشت به خانه</a>
+ <div class="logo">BetA.</div>
+</header>
 
-<div class="panel">
- <div class="timer" id="count">3</div>
- <div class="subtitle" id="message">آماده پرواز...</div>
-</div>
-
-<div class="scene">
- <div class="stars"></div>
- <div class="planet"></div>
- <div class="rocket" id="rocket">
-  <div class="nose"></div>
-  <div class="bodyrocket"></div>
-  <div class="window"></div>
-  <div class="fin left"></div>
-  <div class="fin right"></div>
-  <div class="flame"></div>
+<main class="card">
+ <div class="cardhead">
+  <span class="muted">پرواز فضایی</span>
+  <h2>ROCKET 🚀</h2>
  </div>
-</div>
 
-<div class="hud">
- <small>مدت پرواز</small>
- <strong id="duration">۰ ثانیه</strong>
- <small id="result">پرواز نمایشی خودکار</small>
-</div>
+ <section class="screen">
+  <div class="stars"></div>
+  <div class="glow"></div>
+  <div id="number">3</div>
+  <div id="message">آماده پرواز...</div>
+  <div class="rocket">🚀</div>
+ </section>
+
+ <section class="stats">
+  <div class="stat">
+   <span>مدت پرواز</span>
+   <strong id="duration">۰ ثانیه</strong>
+  </div>
+  <div class="stat">
+   <span>وضعیت</span>
+   <strong id="status">آماده‌سازی</strong>
+  </div>
+ </section>
+ <div class="footer">BET A • ROCKET EXPERIENCE</div>
+</main>
 
 <script>
-const rocket=document.getElementById("rocket");
-const count=document.getElementById("count");
+const number=document.getElementById("number");
 const message=document.getElementById("message");
 const duration=document.getElementById("duration");
-const result=document.getElementById("result");
+const status=document.getElementById("status");
 
-let seconds=0;
-let flying=false;
-
-function particles(){
- const p=document.createElement("div");
- p.className="particle";
- p.style.left=Math.random()*100+"%";
- p.style.top=(55+Math.random()*35)+"%";
- document.querySelector(".scene").appendChild(p);
- setTimeout(()=>p.remove(),2100);
-}
-
-function startFlight(){
- flying=true;
- count.textContent="🚀";
- message.textContent="پرواز آغاز شد!";
- result.textContent="در حال حرکت در فضا...";
- const start=Date.now();
-
- function animate(){
-  if(!flying)return;
-  seconds=(Date.now()-start)/1000;
-  duration.textContent=seconds.toFixed(1)+" ثانیه";
-  rocket.style.top=(53-Math.min(seconds*1.1,18))+"%";
-  rocket.style.transform=
-   "translate(-50%,-50%) rotate(-12deg) translateY("+Math.sin(seconds*2)*4+"px)";
-  if(Math.random()>.35)particles();
-
-  if(seconds>=15){
-   flying=false;
-   count.textContent="✨";
-   message.textContent="پرواز با موفقیت پایان یافت";
-   result.textContent="نمایش پرواز تمام شد";
-   return;
-  }
-  requestAnimationFrame(animate);
- }
- requestAnimationFrame(animate);
-}
-
-let n=3;
+let count=3;
 const countdown=setInterval(()=>{
- n--;
- count.textContent=n;
- if(n<=0){
+ count--;
+ number.textContent=count;
+ if(count===0){
   clearInterval(countdown);
-  startFlight();
+  start();
  }
 },1000);
+
+function start(){
+ number.textContent="🚀";
+ message.textContent="پرواز آغاز شد";
+ status.textContent="در حال پرواز";
+ const startTime=Date.now();
+
+ function update(){
+  const elapsed=(Date.now()-startTime)/1000;
+  duration.textContent=elapsed.toFixed(1)+" ثانیه";
+  requestAnimationFrame(update);
+ }
+ requestAnimationFrame(update);
+}
 </script>
 </body>
 </html>
