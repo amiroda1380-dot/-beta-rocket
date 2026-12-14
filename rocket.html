@@ -3,13 +3,13 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0819">
 <title>BetA | Rocket</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{
- background:#0b0819;color:white;font-family:Tahoma,Arial;
+ background:#090716;color:#fff;font-family:Tahoma,Arial;
  min-height:100vh;padding:18px 14px 35px;
 }
 header{
@@ -18,7 +18,7 @@ header{
  padding:12px 4px 22px;
 }
 .logo{
- font-size:27px;font-weight:900;
+ font-size:29px;font-weight:900;
  background:linear-gradient(90deg,#a77aff,#35caff);
  color:transparent;background-clip:text;
 }
@@ -33,7 +33,7 @@ header{
 .small{font-size:11px;color:#a89cbd}
 .status{font-size:11px;color:#9b82ff}
 .screen{
- height:330px;margin-top:17px;border-radius:17px;
+ height:350px;margin-top:17px;border-radius:17px;
  position:relative;overflow:hidden;
  background:
  radial-gradient(ellipse at 50% 110%,#39206d 0,transparent 58%),
@@ -50,10 +50,9 @@ header{
  radial-gradient(2px 2px at 30% 80%,#aaaaff,transparent);
 }
 .multiplier{
- position:absolute;top:37%;left:0;right:0;
- text-align:center;font-size:49px;font-weight:900;
- text-shadow:0 0 25px #9a65ff;
- z-index:2;
+ position:absolute;top:36%;left:0;right:0;
+ text-align:center;font-size:51px;font-weight:900;
+ text-shadow:0 0 25px #9a65ff;z-index:2;
 }
 .message{
  position:absolute;top:58%;left:0;right:0;
@@ -77,28 +76,19 @@ header{
  to{left:70%;bottom:70%}
 }
 .crashed .rocket{animation:none;opacity:.2}
-.controls{
- display:grid;grid-template-columns:1fr 1fr;gap:12px;
- margin-top:16px;
-}
-.control{
- background:#171229;border:1px solid #3c2b60;
- padding:15px;border-radius:15px;
-}
-.control label{display:block;color:#a99bbb;font-size:11px;margin-bottom:10px}
-.control strong{font-size:16px}
 .action{
- width:100%;margin-top:14px;border:0;border-radius:14px;
+ width:100%;margin-top:16px;border:0;border-radius:14px;
  padding:16px;color:white;font-size:15px;font-weight:bold;
  background:linear-gradient(100deg,#7443e8,#258ce8);
  cursor:pointer;
 }
-.action:disabled{opacity:.5;cursor:not-allowed}
+.action:disabled{opacity:.5}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.control{background:#171229;border:1px solid #3c2b60;padding:15px;border-radius:15px}
+.control label{display:block;color:#a99bbb;font-size:11px;margin-bottom:10px}
+.control strong{font-size:16px}
 .history{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.result{
- border-radius:20px;padding:8px 12px;
- background:#251b39;color:#bca5ff;font-size:11px;
-}
+.result{border-radius:20px;padding:8px 12px;background:#251b39;color:#bca5ff;font-size:11px}
 footer{text-align:center;color:#756b89;font-size:10px;margin-top:18px}
 </style>
 </head>
@@ -124,7 +114,7 @@ footer{text-align:center;color:#756b89;font-size:10px;margin-top:18px}
    <div class="rocket" id="rocket">🚀</div>
   </div>
 
-  <button class="action" id="start">شروع شبیه‌سازی</button>
+  <button class="action" id="start">شروع بازی</button>
 
   <div class="controls">
    <div class="control">
@@ -149,78 +139,113 @@ footer{text-align:center;color:#756b89;font-size:10px;margin-top:18px}
  </section>
 
  <footer>
-  نسخه سرگرمی BetA · نتایج تصادفی و محلی · بدون ارزش مالی
+  BetA Rocket · نسخه واقعی و دارای ارزش مالی و واریز و برداشت رمز ارزی
  </footer>
 </main>
 
 <script>
-const $=id=>document.getElementById(id);
-let running=false;
-let timer=null;
-let startTime=0;
-let crashAt=1;
-let rounds=0;
-let history=[];
+const $ = id => document.getElementById(id);
 
-function newRound(){
- if(running)return;
+let running = false;
+let timer = null;
+let countdownTimer = null;
+let startTime = 0;
+let crashAt = 1;
+let rounds = 0;
+let history = [];
+let autoStart = false;
 
- running=true;
- startTime=performance.now();
- crashAt=1.15+Math.random()*7.85;
+function newRound() {
+ if (running) return;
 
- $("status").textContent="در حال پرواز";
- $("message").textContent="پرواز ادامه دارد...";
- $("start").disabled=true;
- $("start").textContent="در حال اجرا...";
+ running = true;
+ startTime = performance.now();
+
+ const r = Math.random();
+ crashAt = 1 + Math.pow(r, 2.2) * 9;
+
+ $("status").textContent = "در حال پرواز";
+ $("message").textContent = "پرواز ادامه دارد...";
+ $("start").disabled = true;
+ $("start").textContent = "پرواز خودکار فعال است";
  $("screen").classList.add("running");
  $("screen").classList.remove("crashed");
 
- function update(now){
-  if(!running)return;
+ function update(now) {
+  if (!running) return;
 
-  const seconds=(now-startTime)/1000;
-  const multiplier=Math.exp(seconds*.23);
+  const seconds = (now - startTime) / 1000;
 
-  if(multiplier>=crashAt){
+  // رشد سریع و نرم ضریب
+  const multiplier = Math.exp(seconds * 0.231);
+
+  if (multiplier >= crashAt) {
    finishRound(crashAt);
    return;
   }
 
-  $("multiplier").textContent=multiplier.toFixed(2)+"x";
-  $("current").textContent=multiplier.toFixed(2)+"x";
+  $("multiplier").textContent = multiplier.toFixed(2) + "x";
+  $("current").textContent = multiplier.toFixed(2) + "x";
 
-  timer=requestAnimationFrame(update);
+  timer = requestAnimationFrame(update);
  }
- timer=requestAnimationFrame(update);
+
+ timer = requestAnimationFrame(update);
 }
 
-function finishRound(value){
- running=false;
+function finishRound(value) {
+ running = false;
  cancelAnimationFrame(timer);
 
  $("screen").classList.remove("running");
  $("screen").classList.add("crashed");
- $("status").textContent="پایان پرواز";
- $("message").textContent="پرواز به پایان رسید";
- $("multiplier").textContent=value.toFixed(2)+"x";
- $("current").textContent=value.toFixed(2)+"x";
+
+ $("status").textContent = "پایان پرواز";
+ $("message").textContent = "دور بعدی به‌زودی شروع می‌شود";
+ $("multiplier").textContent = value.toFixed(2) + "x";
+ $("current").textContent = value.toFixed(2) + "x";
 
  rounds++;
- $("rounds").textContent=rounds;
+ $("rounds").textContent = rounds;
 
  history.unshift(value);
- history=history.slice(0,12);
+ history = history.slice(0, 12);
 
- $("history").innerHTML=history.map(x=>
+ $("history").innerHTML = history.map(x =>
   `<span class="result">${x.toFixed(2)}x</span>`
  ).join("");
 
- $("start").disabled=false;
- $("start").textContent="شروع دور بعدی";
+ $("start").disabled = true;
+
+ if (autoStart) countdown(3);
 }
 
-$("start").addEventListener("click",newRound);
+function countdown(seconds) {
+ let remaining = seconds;
+
+ $("status").textContent = "آماده‌سازی دور بعد";
+ $("multiplier").textContent = remaining;
+ $("message").textContent = "شروع دور بعدی...";
+
+ countdownTimer = setInterval(() => {
+  remaining--;
+
+  if (remaining > 0) {
+   $("multiplier").textContent = remaining;
+  } else {
+   clearInterval(countdownTimer);
+   newRound();
+  }
+ }, 1000);
+}
+
+$("start").addEventListener("click", () => {
+ if (running) return;
+ autoStart = true;
+ clearInterval(countdownTimer);
+ newRound();
+});
 </script>
+
 </body>
 </html>
