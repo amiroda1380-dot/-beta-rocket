@@ -3,154 +3,213 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BetA | Rocket</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BetA Rocket</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#090715;color:white;
- font-family:Tahoma,Arial,sans-serif;
- padding:25px 16px;
+ margin:0;background:#080713;color:white;
+ font-family:Tahoma,Arial;min-height:100vh;
+ padding:18px 14px;
 }
 header{
+ max-width:650px;margin:auto;
  display:flex;justify-content:space-between;
- align-items:center;margin-bottom:38px;
+ align-items:center;padding:8px 3px 22px;
 }
-.logo{font-size:30px;font-weight:bold;color:#a78bfa}
-.back{color:#c6b6ff;text-decoration:none;font-size:13px}
-.card{
- max-width:650px;margin:auto;padding:25px;
- border:1px solid #39305b;border-radius:30px;
- background:linear-gradient(145deg,#19142b,#100e20);
- box-shadow:0 15px 50px #0005;
+.logo{font-size:27px;font-weight:900;color:#b69aff}
+.back{color:#c6b6ff;text-decoration:none;font-size:12px}
+main{
+ max-width:650px;margin:auto;
+ padding:17px;border-radius:26px;
+ background:linear-gradient(145deg,#19152c,#0f1020);
+ border:1px solid #393052;
+ box-shadow:0 15px 50px #0008;
 }
-.cardhead{
+.heading{
  display:flex;justify-content:space-between;
- align-items:center;margin-bottom:25px;
+ align-items:center;margin-bottom:16px;
 }
-.cardhead h2{font-size:21px}
-.muted{color:#a49bbd;font-size:13px}
-.screen{
- height:460px;max-height:58vh;min-height:350px;
+.heading h2{font-size:18px}
+.pill{
+ font-size:10px;color:#bba5ff;
+ border:1px solid #55427c;border-radius:20px;
+ padding:7px 12px;
+}
+.scene{
+ height:470px;max-height:62vh;min-height:350px;
  position:relative;overflow:hidden;
- border:1px solid #373052;border-radius:28px;
- background:radial-gradient(ellipse at 50% 90%,#332064,#111329 60%,#0b1021);
+ border-radius:21px;border:1px solid #40365f;
+ background:radial-gradient(ellipse at 50% 100%,#30205b,#11152d 65%,#080d1b);
 }
 .stars{
  position:absolute;inset:-100% 0 0;
  background-image:
- radial-gradient(2px 2px at 20px 30px,#fff,transparent),
- radial-gradient(2px 2px at 130px 160px,#b8a2ff,transparent),
- radial-gradient(1px 1px at 250px 80px,#fff,transparent),
- radial-gradient(2px 2px at 310px 260px,#fff,transparent);
+ radial-gradient(2px 2px at 25px 35px,#fff,transparent),
+ radial-gradient(2px 2px at 130px 160px,#bbaaff,transparent),
+ radial-gradient(1px 1px at 240px 90px,#fff,transparent),
+ radial-gradient(2px 2px at 310px 280px,#fff,transparent),
+ radial-gradient(1px 1px at 75px 350px,#fff,transparent);
  background-size:350px 400px;
- animation:stars 8s linear infinite;
+ animation:stars 7s linear infinite;
 }
 @keyframes stars{to{transform:translateY(400px)}}
-.glow{
- position:absolute;width:220px;height:220px;
- border-radius:50%;background:#7c3aed;
- filter:blur(100px);opacity:.28;
- left:25%;bottom:-90px;
+.planet{
+ position:absolute;left:-90px;bottom:40px;
+ width:180px;height:180px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#8270c9,#30245f 60%,#11112d);
+ box-shadow:0 0 70px #7655ff55;
 }
-#number{
- position:absolute;top:24%;width:100%;
- text-align:center;font-size:clamp(35px,10vw,65px);
- font-weight:bold;text-shadow:0 0 28px #a78bfa;
+#altitude{
+ position:absolute;top:24px;left:0;right:0;
+ text-align:center;font-size:clamp(35px,10vw,59px);
+ font-weight:900;color:#fff;
+ text-shadow:0 0 25px #9874ff;
+ direction:ltr;
 }
-#message{
- position:absolute;top:43%;width:100%;
- text-align:center;color:#c6bbdc;font-size:14px;
+.caption{
+ position:absolute;top:95px;left:0;right:0;
+ text-align:center;font-size:12px;color:#b6adce;
 }
 .rocket{
- position:absolute;left:25%;bottom:16%;
- font-size:76px;
- filter:drop-shadow(0 0 20px #a78bfa);
- transform:rotate(-35deg);
- animation:fly 3s ease-in-out infinite alternate;
+ position:absolute;left:50%;top:70%;
+ width:100px;height:180px;
+ transform:translate(-50%,-50%);
 }
-@keyframes fly{
- from{translate:0 0}
- to{translate:25px -65px}
+.ship{
+ position:absolute;inset:0;
+ font-size:105px;text-align:center;
+ filter:drop-shadow(0 0 22px #a78bfa);
+ transform:rotate(-42deg);
 }
-.stats{
+.flame{
+ position:absolute;top:128px;left:36px;
+ width:29px;height:65px;
+ background:linear-gradient(#fff,#65dfff 30%,#985aff 70%,transparent);
+ clip-path:polygon(15% 0,85% 0,100% 45%,50% 100%,0 45%);
+ filter:drop-shadow(0 0 14px #9d68ff);
+ animation:fire .18s infinite alternate;
+}
+@keyframes fire{to{transform:scaleY(.7) scaleX(.8)}}
+.hud{
  display:grid;grid-template-columns:1fr 1fr;
- gap:16px;margin-top:24px;
+ gap:12px;margin-top:16px;
 }
 .stat{
- background:#191429;border:1px solid #393052;
- border-radius:22px;padding:22px 15px;
+ background:#171329;border:1px solid #342b50;
+ border-radius:17px;padding:17px;
 }
-.stat span{color:#a49bbd;font-size:13px}
-.stat strong{display:block;font-size:23px;margin-top:17px}
-.footer{
- text-align:center;color:#77708f;font-size:11px;
- margin-top:25px;
+.stat span{font-size:11px;color:#aaa1c2}
+.stat strong{display:block;font-size:18px;margin-top:10px}
+#status{color:#72e6bb}
+.note{
+ text-align:center;font-size:10px;
+ color:#79718f;margin-top:20px;
 }
 </style>
 </head>
 <body>
 <header>
- <a class="back" href="index.html">← بازگشت به خانه</a>
+ <a class="back" href="index.html">← داشبورد</a>
  <div class="logo">BetA.</div>
 </header>
 
-<main class="card">
- <div class="cardhead">
-  <span class="muted">پرواز فضایی</span>
-  <h2>ROCKET 🚀</h2>
+<main>
+ <div class="heading">
+  <h2>🚀 ROCKET</h2>
+  <div class="pill">SPACE FLIGHT</div>
  </div>
 
- <section class="screen">
-  <div class="stars"></div>
-  <div class="glow"></div>
-  <div id="number">3</div>
-  <div id="message">آماده پرواز...</div>
-  <div class="rocket">🚀</div>
+ <section class="scene">
+  <div class="stars" id="stars"></div>
+  <div class="planet"></div>
+
+  <div id="altitude">0</div>
+  <div class="caption">ارتفاع پرواز نمایشی</div>
+
+  <div class="rocket" id="rocket">
+   <div class="ship">🚀</div>
+   <div class="flame"></div>
+  </div>
  </section>
 
- <section class="stats">
+ <section class="hud">
   <div class="stat">
-   <span>مدت پرواز</span>
-   <strong id="duration">۰ ثانیه</strong>
+   <span>ارتفاع نمایشی</span>
+   <strong id="height">۰ متر</strong>
   </div>
   <div class="stat">
-   <span>وضعیت</span>
+   <span>وضعیت پرواز</span>
    <strong id="status">آماده‌سازی</strong>
   </div>
  </section>
- <div class="footer">BET A • ROCKET EXPERIENCE</div>
+
+ <div class="note">
+ BET A • ROCKET ARCADE EXPERIENCE
+ </div>
 </main>
 
 <script>
-const number=document.getElementById("number");
-const message=document.getElementById("message");
-const duration=document.getElementById("duration");
+const rocket=document.getElementById("rocket");
+const altitude=document.getElementById("altitude");
+const height=document.getElementById("height");
 const status=document.getElementById("status");
+const stars=document.getElementById("stars");
 
-let count=3;
-const countdown=setInterval(()=>{
- count--;
- number.textContent=count;
- if(count===0){
-  clearInterval(countdown);
-  start();
- }
-},1000);
+let seconds=0;
+let startTime=0;
+let lastFrame=0;
 
-function start(){
- number.textContent="🚀";
- message.textContent="پرواز آغاز شد";
- status.textContent="در حال پرواز";
- const startTime=Date.now();
-
- function update(){
-  const elapsed=(Date.now()-startTime)/1000;
-  duration.textContent=elapsed.toFixed(1)+" ثانیه";
-  requestAnimationFrame(update);
- }
- requestAnimationFrame(update);
+function countdown(){
+ let n=3;
+ altitude.textContent=n;
+ const timer=setInterval(()=>{
+  n--;
+  if(n>0){
+   altitude.textContent=n;
+  }else{
+   clearInterval(timer);
+   altitude.textContent="🚀";
+   startFlight();
+  }
+ },1000);
 }
+
+function startFlight(){
+ status.textContent="در حال پرواز";
+ startTime=performance.now();
+ lastFrame=startTime;
+
+ function animate(now){
+  const delta=Math.min((now-lastFrame)/1000,.05);
+  lastFrame=now;
+  seconds=(now-startTime)/1000;
+
+  // افزایش آرام و پیوسته ارتفاع
+  const meters=Math.floor(seconds*12);
+  altitude.textContent=meters.toLocaleString("en-US");
+  height.textContent=meters.toLocaleString("fa-IR")+" متر";
+
+  // حرکت موشک فقط رو به بالا
+  const progress=Math.min(seconds/18,1);
+  const top=70-progress*35;
+  rocket.style.top=top+"%";
+
+  // حرکت پس‌زمینه برای حس صعود
+  stars.style.animationDuration="7s";
+
+  // پس از رسیدن به ارتفاع مشخص،
+  // حرکت دوربین ادامه پیدا می‌کند.
+  if(progress>=1){
+   stars.style.animationDuration="4s";
+  }
+
+  requestAnimationFrame(animate);
+ }
+ requestAnimationFrame(animate);
+}
+
+countdown();
 </script>
 </body>
 </html>
