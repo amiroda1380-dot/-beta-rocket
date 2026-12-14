@@ -3,23 +3,23 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BetA Rocket</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#080713;color:#fff;
- font-family:Tahoma,Arial;padding:18px 13px 35px;
+ margin:0;padding:18px 13px 35px;
+ background:#080713;color:#fff;
+ font-family:Tahoma,Arial;
 }
+header,main{max-width:650px;margin:auto}
 header{
- max-width:650px;margin:auto;
  display:flex;justify-content:space-between;
  align-items:center;padding:8px 4px 22px;
 }
 .logo{font-size:29px;font-weight:900;color:#b69aff}
 .back{color:#c6b6ff;text-decoration:none;font-size:12px}
 main{
- max-width:650px;margin:auto;
  background:linear-gradient(145deg,#19152c,#0d0e1e);
  border:1px solid #393052;border-radius:25px;padding:16px;
 }
@@ -49,14 +49,15 @@ main{
  animation:stars 7s linear infinite;
 }
 @keyframes stars{to{transform:translateY(400px)}}
-#number{
- position:absolute;top:24px;left:0;right:0;
- text-align:center;font-size:clamp(38px,11vw,62px);
+#score{
+ position:absolute;top:23px;left:0;right:0;
+ text-align:center;font-size:clamp(43px,12vw,66px);
  font-weight:900;color:#fff;
- text-shadow:0 0 25px #9874ff;direction:ltr;
+ text-shadow:0 0 25px #9874ff;
+ direction:ltr;
 }
 .caption{
- position:absolute;top:100px;left:0;right:0;
+ position:absolute;top:105px;left:0;right:0;
  text-align:center;font-size:12px;color:#b6adce;
 }
 .rocket{
@@ -91,8 +92,7 @@ main{
 #status{color:#72e6bb}
 .history{
  margin-top:23px;background:#131126;
- border:1px solid #332a4c;border-radius:19px;
- padding:17px;
+ border:1px solid #332a4c;border-radius:19px;padding:17px;
 }
 .history-head{
  display:flex;justify-content:space-between;
@@ -107,10 +107,9 @@ main{
 .item{
  display:flex;justify-content:space-between;
  align-items:center;background:#201a35;
- padding:13px;border-radius:12px;
- font-size:12px;
+ padding:13px;border-radius:12px;font-size:12px;
 }
-.item strong{color:#bba2ff;font-size:14px}
+.item strong{color:#bba2ff;font-size:15px}
 .empty{text-align:center;color:#817795;font-size:12px;padding:18px}
 .footer{text-align:center;color:#6f6688;font-size:10px;margin:20px}
 </style>
@@ -130,7 +129,7 @@ main{
 
  <section class="scene">
   <div class="stars" id="stars"></div>
-  <div id="number">3</div>
+  <div id="score">3</div>
   <div class="caption" id="caption">آماده پرواز...</div>
   <div class="rocket" id="rocket">
    <div class="ship">🚀</div>
@@ -140,11 +139,11 @@ main{
 
  <section class="stats">
   <div class="stat">
-   <span>ارتفاع پرواز</span>
-   <strong id="height">۰ متر</strong>
+   <span>موجودی</span>
+   <strong id="scoreInfo">۰ امتیاز</strong>
   </div>
   <div class="stat">
-   <span>وضعیت</span>
+   <span>وضعیت پرواز</span>
    <strong id="status">آماده‌سازی</strong>
   </div>
  </section>
@@ -163,8 +162,8 @@ main{
 <div class="footer">BET A • ROCKET EXPERIENCE</div>
 
 <script>
-const number=document.getElementById("number");
-const height=document.getElementById("height");
+const score=document.getElementById("score");
+const scoreInfo=document.getElementById("scoreInfo");
 const status=document.getElementById("status");
 const caption=document.getElementById("caption");
 const rocket=document.getElementById("rocket");
@@ -173,7 +172,7 @@ const historyBox=document.getElementById("history");
 
 let historyData=[];
 try{
- historyData=JSON.parse(localStorage.getItem("beta_flights")||"[]");
+ historyData=JSON.parse(localStorage.getItem("beta_score_history")||"[]");
  if(!Array.isArray(historyData))historyData=[];
 }catch(e){historyData=[];}
 
@@ -183,43 +182,50 @@ function renderHistory(){
   historyBox.innerHTML='<div class="empty">هنوز پروازی ثبت نشده است.</div>';
   return;
  }
- historyData.slice(0,12).forEach((item,index)=>{
+ historyData.forEach((item,index)=>{
   const row=document.createElement("div");
   row.className="item";
-  const label=document.createElement("span");
-  label.textContent="پرواز شماره "+(historyData.length-index);
-  const value=document.createElement("strong");
-  value.textContent=item.height+" متر";
+
+  const name=document.createElement("span");
+  name.textContent="پرواز شماره "+(historyData.length-index);
+
+  const points=document.createElement("strong");
+  points.textContent=item.points+" امتیاز";
+
   const time=document.createElement("small");
   time.style.color="#9286ae";
-  time.textContent=item.duration+" ثانیه";
-  row.append(label,value,time);
+  time.textContent=item.time+" ثانیه";
+
+  row.append(name,points,time);
   historyBox.appendChild(row);
  });
 }
 
-function saveFlight(seconds,meters){
+function saveFlight(seconds,points){
  historyData.unshift({
-  height:meters,
-  duration:seconds
+  points:points,
+  time:seconds
  });
  historyData=historyData.slice(0,12);
+
  try{
-  localStorage.setItem("beta_flights",JSON.stringify(historyData));
+  localStorage.setItem("beta_score_history",JSON.stringify(historyData));
  }catch(e){}
+
  renderHistory();
 }
 
 function countdown(){
  let n=3;
- number.textContent=n;
+ score.textContent=n;
  caption.textContent="آماده پرواز...";
  status.textContent="آماده‌سازی";
  rocket.style.top="70%";
+
  const timer=setInterval(()=>{
   n--;
   if(n>0){
-   number.textContent=n;
+   score.textContent=n;
   }else{
    clearInterval(timer);
    startFlight();
@@ -230,43 +236,43 @@ function countdown(){
 function startFlight(){
  status.textContent="در حال پرواز";
  caption.textContent="صعود در فضای بی‌نهایت";
+
  const start=performance.now();
  const flightDuration=18;
- let lastMeters=0;
 
  function animate(now){
   const elapsed=(now-start)/1000;
   const progress=Math.min(elapsed/flightDuration,1);
-  const meters=Math.floor(elapsed*12);
 
-  number.textContent=meters.toLocaleString("en-US");
-  height.textContent=meters.toLocaleString("fa-IR")+" متر";
+  // افزایش تدریجی امتیاز نمایشی
+  const points=Math.floor(elapsed*10);
 
-  // صعود تدریجی و یک‌طرفه
+  score.textContent=points.toLocaleString("en-US");
+  scoreInfo.textContent=points.toLocaleString("fa-IR")+" امتیاز";
+
+  // حرکت موشک فقط رو به بالا
   rocket.style.top=(70-progress*35)+"%";
 
-  // افزایش سرعت حرکت ستاره‌ها در طول پرواز
+  // حرکت ستاره‌ها
   stars.style.animationDuration=(7-progress*2.5)+"s";
 
   if(progress<1){
    requestAnimationFrame(animate);
   }else{
-   lastMeters=meters;
-   finishFlight(elapsed,lastMeters);
+   finishFlight(elapsed,points);
   }
  }
+
  requestAnimationFrame(animate);
 }
 
-function finishFlight(seconds,meters){
+function finishFlight(seconds,points){
  status.textContent="پایان پرواز";
- caption.textContent="پرواز با موفقیت به پایان رسید ✨";
- saveFlight(seconds.toFixed(1),meters);
- number.textContent=meters.toLocaleString("en-US");
+ caption.textContent="پرواز با موفقیت پایان یافت ✨";
 
- setTimeout(()=>{
-  countdown();
- },3000);
+ saveFlight(seconds.toFixed(1),points);
+
+ setTimeout(countdown,3000);
 }
 
 renderHistory();
