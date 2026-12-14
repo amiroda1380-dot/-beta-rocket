@@ -3,15 +3,15 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090918">
-<title>BetA | Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090817">
+<title>BetA | Main Dashboard</title>
 
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;
- background:#080816;
+ background:#080716;
  color:#fff;
  font-family:Tahoma,Arial,sans-serif;
 }
@@ -21,117 +21,53 @@ body{
  margin:auto;
  padding:20px 16px 100px;
  background:
- radial-gradient(ellipse at 50% 0%,#24204c 0%,transparent 55%),
- #090918;
+ radial-gradient(ellipse at 50% 0%,#29204d 0%,transparent 55%),
+ #090817;
 }
 header{
  display:flex;
  justify-content:space-between;
  align-items:center;
- margin-bottom:25px;
+ margin-bottom:24px;
 }
 .logo{
- font-size:29px;
+ font-size:30px;
  font-weight:900;
+ color:#aa94ff;
  letter-spacing:2px;
- color:#a994ff;
- text-shadow:0 0 20px #7755ff;
+ text-shadow:0 0 20px #7655ff;
 }
 .online{
  color:#65e8a3;
- font-size:11px;
  background:#153528;
- padding:7px 12px;
  border-radius:20px;
+ padding:7px 12px;
+ font-size:11px;
 }
 .welcome{
- background:linear-gradient(120deg,#292052,#15152e);
- border:1px solid #494078;
- border-radius:19px;
  padding:20px;
- margin-bottom:18px;
+ border-radius:18px;
+ border:1px solid #494078;
+ background:linear-gradient(120deg,#292052,#15152e);
 }
-.welcome h2{margin:0 0 9px;font-size:19px}
+.welcome h2{margin:0 0 10px;font-size:19px}
 .welcome p{
- color:#aaa6c7;
+ margin:0;
+ color:#aaa5c9;
  font-size:12px;
  line-height:2;
- margin:0;
 }
 .section-title{
  display:flex;
  justify-content:space-between;
  align-items:center;
- margin:24px 2px 13px;
+ margin:25px 3px 14px;
 }
-.section-title h3{font-size:16px;margin:0}
-.section-title span{font-size:11px;color:#9585e7}
-.arena{
- background:linear-gradient(145deg,#282052,#121329);
- border:1px solid #5b4999;
- border-radius:22px;
- padding:20px;
- text-align:center;
- position:relative;
- overflow:hidden;
-}
-.arena:before{
- content:"";
- position:absolute;
- width:200px;height:200px;
- border-radius:50%;
- background:#7655ff;
- filter:blur(100px);
- opacity:.18;
- top:20px;left:50%;
- transform:translateX(-50%);
-}
-.arena-label{
- color:#b8a8ff;
- font-size:11px;
- letter-spacing:3px;
- position:relative;
-}
-.orbit{
- width:155px;height:155px;
- border:2px solid #8065ff;
- border-radius:50%;
- margin:22px auto 15px;
- display:flex;
- align-items:center;
- justify-content:center;
- box-shadow:0 0 30px #7555ff44,inset 0 0 25px #7555ff22;
- position:relative;
-}
-.orbit:before{
- content:"";
- position:absolute;
- width:125px;height:125px;
- border:1px dashed #a99aff;
- border-radius:50%;
-}
-.orbit-icon{font-size:52px;position:relative}
-.arena h2{
- font-size:21px;
- margin:8px 0;
- position:relative;
-}
-.arena p{
- color:#aaa5c9;
- font-size:12px;
- position:relative;
-}
-.primary{
- border:0;
- background:linear-gradient(110deg,#8b68ff,#5140c4);
- color:white;
- border-radius:12px;
- padding:13px 25px;
- font-size:14px;
- font-weight:bold;
- margin-top:10px;
- cursor:pointer;
- position:relative;
+.section-title h3{margin:0;font-size:16px}
+.section-title span{
+ color:#a994ff;
+ font-size:10px;
+ letter-spacing:1px;
 }
 .games{
  display:grid;
@@ -139,56 +75,93 @@ header{
  gap:12px;
 }
 .game{
- background:#15152c;
- border:1px solid #302c54;
- border-radius:17px;
+ min-height:145px;
  padding:17px 12px;
  text-align:center;
+ border-radius:18px;
+ border:1px solid #42376e;
+ background:linear-gradient(145deg,#211b42,#121329);
+ position:relative;
+ overflow:hidden;
 }
-.game .emoji{font-size:35px}
-.game h4{margin:12px 0 6px;font-size:14px}
-.game p{margin:0;color:#9691b1;font-size:11px}
-.rank-card{
+.game:active{transform:scale(.98)}
+.game-icon{
+ font-size:45px;
+ margin-bottom:12px;
+ filter:drop-shadow(0 0 12px #8565ff);
+}
+.game h3{
+ font-size:15px;
+ margin:0 0 7px;
+ letter-spacing:1px;
+}
+.game p{
+ margin:0;
+ color:#a49cbd;
+ font-size:11px;
+}
+.game .tag{
+ display:inline-block;
+ color:#b8a8ff;
+ font-size:9px;
+ margin-top:10px;
+}
+.ranking-card,.wallet-card,.history-card{
  background:#15152c;
  border:1px solid #39335e;
  border-radius:18px;
- padding:18px;
+ padding:17px;
 }
 .rank-circle{
- width:130px;height:130px;
+ width:125px;
+ height:125px;
  border-radius:50%;
- border:7px solid #7054dc;
- box-shadow:0 0 24px #7655ff44;
+ border:5px solid #7958ec;
+ box-shadow:0 0 28px #7655ff44;
  display:flex;
  flex-direction:column;
  align-items:center;
  justify-content:center;
  margin:5px auto 20px;
 }
-.rank-circle strong{font-size:28px;color:#bbaaff}
-.rank-circle small{font-size:11px;color:#aaa5c9;margin-top:5px}
-.rank-row{
+.rank-circle strong{
+ font-size:28px;
+ color:#bbaaff;
+}
+.rank-circle small{
+ color:#aaa5c9;
+ font-size:11px;
+ margin-top:5px;
+}
+.rank-row,.history-row{
  display:flex;
- align-items:center;
  justify-content:space-between;
- padding:13px 4px;
+ align-items:center;
+ padding:13px 3px;
  border-bottom:1px solid #302c4c;
  font-size:12px;
 }
-.rank-row:last-child{border:0}
-.rank-name{display:flex;align-items:center;gap:9px}
-.rank-number{color:#a994ff;font-weight:bold}
+.rank-row:last-child,.history-row:last-child{border:0}
+.rank-name{display:flex;gap:10px;align-items:center}
+.rank-number{color:#aa94ff}
 .points{color:#b6a5ff}
-.score-box{
- background:#15152c;
- border:1px solid #39335e;
- padding:17px;
- border-radius:17px;
+.wallet-card{text-align:center}
+.wallet-icon{font-size:38px}
+.wallet-card h3{margin:10px 0}
+.wallet-card p{
+ color:#a49cbd;
+ font-size:12px;
+ line-height:2;
 }
-label{display:block;color:#aaa5c9;font-size:12px;margin-bottom:10px}
-input{
+.score{
+ color:#b9a7ff;
+ font-size:24px;
+ font-weight:bold;
+ margin:12px;
+}
+.score-input{
  width:100%;
- padding:14px;
+ padding:13px;
  border-radius:11px;
  background:#090919;
  border:1px solid #494078;
@@ -196,49 +169,18 @@ input{
  font-size:15px;
  outline:none;
 }
-button{cursor:pointer}
-.score-box button{
+.action{
  width:100%;
- margin-top:12px;
  padding:13px;
+ margin-top:12px;
  border:0;
  border-radius:11px;
- background:#654bd0;
+ background:linear-gradient(110deg,#8b68ff,#5140c4);
  color:white;
  font-weight:bold;
+ font-size:14px;
 }
-.history{
- background:#15152c;
- border:1px solid #39335e;
- border-radius:17px;
- padding:15px;
-}
-.history-row{
- display:flex;
- justify-content:space-between;
- padding:12px 0;
- border-bottom:1px solid #302c4c;
- font-size:12px;
-}
-.history-row:last-child{border:0}
-.muted{color:#928cac}
-.profile{
- background:#15152c;
- border:1px solid #39335e;
- border-radius:17px;
- padding:20px;
- text-align:center;
-}
-.avatar{
- width:70px;height:70px;
- border-radius:50%;
- background:#30265b;
- border:2px solid #9276ff;
- display:grid;
- place-items:center;
- font-size:32px;
- margin:auto auto 12px;
-}
+.muted{color:#928cac;font-size:11px}
 .bottom{
  position:fixed;
  bottom:0;
@@ -254,14 +196,16 @@ button{cursor:pointer}
  backdrop-filter:blur(15px);
 }
 .nav-item{
- border:0;background:none;color:#85809e;
- font-size:11px;
+ border:0;
+ background:none;
+ color:#85809e;
+ font-size:10px;
  display:flex;
  flex-direction:column;
  gap:6px;
  align-items:center;
 }
-.nav-item b{font-size:20px}
+.nav-item b{font-size:21px}
 .nav-item.active{color:#b39dff}
 .page{display:none}
 .page.active{display:block}
@@ -276,46 +220,45 @@ button{cursor:pointer}
  <div class="online">● ONLINE</div>
 </header>
 
-<!-- HOME -->
 <section class="page active" id="home">
 
  <div class="welcome">
   <h2>به BetA خوش آمدی 👋</h2>
-  <p>اینجا مهارتت رو نشون بده، امتیاز کسب کن و در رتبه‌بندی پیشرفت کن.</p>
+  <p>وارد دنیای BetA شو و مهارتت رو در بازی‌های نمایشی و رقابت‌های امتیازی نشان بده.</p>
  </div>
 
  <div class="section-title">
-  <h3>آرنا اصلی</h3>
-  <span>MAIN ARENA</span>
- </div>
-
- <div class="arena">
-  <div class="arena-label">FEATURED ARENA</div>
-  <div class="orbit">
-   <div class="orbit-icon">🏆</div>
-  </div>
-  <h2>BETА ARENA</h2>
-  <p>مرکز بازی‌های مهارتی و رقابت امتیازی</p>
-  <button class="primary" onclick="showPage('games')">
-   ورود به آرنا
-  </button>
- </div>
-
- <div class="section-title">
-  <h3>بازی‌های مهارتی</h3>
-  <span>GAMES</span>
+  <h3>بازی‌های اصلی</h3>
+  <span>MAIN GAMES</span>
  </div>
 
  <div class="games">
   <div class="game">
-   <div class="emoji">🧠</div>
-   <h4>حافظه</h4>
-   <p>تمرین حافظه و تمرکز</p>
+   <div class="game-icon">🚀</div>
+   <h3>ROCKET</h3>
+   <p>آرنا موشک</p>
+   <span class="tag">نمایش پرواز</span>
   </div>
+
   <div class="game">
-   <div class="emoji">⚡</div>
-   <h4>سرعت واکنش</h4>
-   <p>آزمون سرعت عمل</p>
+   <div class="game-icon">💣</div>
+   <h3>MINES</h3>
+   <p>میدان مین نمایشی</p>
+   <span class="tag">به‌زودی</span>
+  </div>
+
+  <div class="game">
+   <div class="game-icon">🎯</div>
+   <h3>CIRCLE</h3>
+   <p>چالش دایره‌ای</p>
+   <span class="tag">به‌زودی</span>
+  </div>
+
+  <div class="game">
+   <div class="game-icon">🏆</div>
+   <h3>RANKING</h3>
+   <p>جدول رتبه‌بندی</p>
+   <span class="tag">امتیازات</span>
   </div>
  </div>
 
@@ -324,82 +267,98 @@ button{cursor:pointer}
   <span>LEADERBOARD</span>
  </div>
 
- <div class="rank-card">
+ <div class="ranking-card">
   <div class="rank-circle">
-   <strong id="myRank">—</strong>
-   <small>رتبه شما</small>
+   <strong id="myRank">۱</strong>
+   <small>رتبه آزمایشی</small>
   </div>
   <div id="homeRanking"></div>
  </div>
 
+ <div class="section-title">
+  <h3>کیف پول</h3>
+  <span>MY WALLET</span>
+ </div>
+
+ <div class="wallet-card">
+  <div class="wallet-icon">👛</div>
+  <h3>بخش امتیازهای من</h3>
+  <p>امتیازهای تمرینی ثبت‌شده در این دستگاه</p>
+  <div class="score" id="homeScore">۰</div>
+  <span class="muted">امتیاز نمایشی</span>
+ </div>
+
 </section>
 
-<!-- GAMES -->
-<section class="page" id="games">
+<section class="page" id="gamesPage">
  <div class="section-title">
-  <h3>بازی‌های مهارتی</h3>
+  <h3>بازی‌های BetA</h3>
   <span>GAME CENTER</span>
  </div>
+
  <div class="games">
   <div class="game">
-   <div class="emoji">🧠</div>
-   <h4>حافظه</h4>
-   <p>به‌زودی</p>
+   <div class="game-icon">🚀</div>
+   <h3>ROCKET</h3>
+   <p>انیمیشن پرواز نمایشی</p>
   </div>
   <div class="game">
-   <div class="emoji">⚡</div>
-   <h4>سرعت واکنش</h4>
-   <p>به‌زودی</p>
+   <div class="game-icon">💣</div>
+   <h3>MINES</h3>
+   <p>نمایش گرافیکی</p>
+  </div>
+  <div class="game">
+   <div class="game-icon">🎯</div>
+   <h3>CIRCLE</h3>
+   <p>چالش نمایشی</p>
   </div>
  </div>
+
  <div class="section-title">
   <h3>ثبت امتیاز تمرینی</h3>
  </div>
- <div class="score-box">
-  <label for="scoreInput">امتیاز تمرینی خود را وارد کن</label>
-  <input id="scoreInput" type="number" min="0" max="100000"
-  placeholder="مثلاً 250">
-  <button onclick="addScore()">ثبت امتیاز</button>
+
+ <div class="wallet-card">
+  <input class="score-input" id="scoreInput"
+   type="number" min="0" max="100000"
+   placeholder="امتیاز خود را وارد کن">
+  <button class="action" onclick="addScore()">
+   ثبت امتیاز
+  </button>
  </div>
+
  <div class="section-title">
   <h3>تاریخچه امتیازها</h3>
  </div>
- <div class="history" id="scoreHistory">
-  <div class="muted">هنوز امتیازی ثبت نشده است.</div>
- </div>
+ <div class="history-card" id="history"></div>
 </section>
 
-<!-- RANKING -->
-<section class="page" id="ranking">
+<section class="page" id="rankingPage">
  <div class="section-title">
-  <h3>جدول رتبه‌بندی</h3>
+  <h3>رتبه‌بندی</h3>
   <span>TOP PLAYERS</span>
  </div>
- <div class="rank-card">
+ <div class="ranking-card">
   <div class="rank-circle">
-   <strong id="rankBig">—</strong>
-   <small>رتبه شما</small>
+   <strong id="bigRank">۱</strong>
+   <small>رتبه آزمایشی</small>
   </div>
   <div id="fullRanking"></div>
  </div>
- <p class="muted" style="font-size:11px;line-height:2;margin-top:14px">
-  رتبه‌بندی این نسخه فقط بر اساس امتیازهای ثبت‌شده در همین مرورگر است.
+ <p class="muted" style="line-height:2;margin-top:15px">
+  اطلاعات رتبه‌بندی این نسخه آزمایشی و محلی است.
  </p>
 </section>
 
-<!-- PROFILE -->
-<section class="page" id="profile">
+<section class="page" id="walletPage">
  <div class="section-title">
-  <h3>پروفایل کاربری</h3>
+  <h3>امتیازهای من</h3>
  </div>
- <div class="profile">
-  <div class="avatar">👤</div>
-  <h3>بازیکن BetA</h3>
-  <p class="muted">عضو آرنا</p>
-  <div class="section-title">
-   <h3>مجموع امتیازها</h3>
-   <span id="totalScore">۰</span>
-  </div>
+ <div class="wallet-card">
+  <div class="wallet-icon">👛</div>
+  <h3>امتیاز نمایشی</h3>
+  <div class="score" id="walletScore">۰</div>
+  <p> .</p>
  </div>
 </section>
 
@@ -409,35 +368,31 @@ button{cursor:pointer}
  <button class="nav-item active" onclick="showPage('home',this)">
   <b>⌂</b>خانه
  </button>
- <button class="nav-item" onclick="showPage('games',this)">
+ <button class="nav-item" onclick="showPage('gamesPage',this)">
   <b>🎮</b>بازی‌ها
  </button>
- <button class="nav-item" onclick="showPage('ranking',this)">
+ <button class="nav-item" onclick="showPage('rankingPage',this)">
   <b>🏆</b>رتبه‌بندی
  </button>
- <button class="nav-item" onclick="showPage('profile',this)">
-  <b>👤</b>پروفایل
+ <button class="nav-item" onclick="showPage('walletPage',this)">
+  <b>👛</b>کیف پول
  </button>
 </nav>
 
 <script>
-const storageKey="beta_skill_scores_v1";
+const KEY="beta_demo_points_v1";
 
 function getScores(){
  try{
-  return JSON.parse(localStorage.getItem(storageKey)) || [];
+  return JSON.parse(localStorage.getItem(KEY))||[];
  }catch(e){return []}
-}
-
-function saveScores(data){
- localStorage.setItem(storageKey,JSON.stringify(data));
 }
 
 function fa(n){
  return new Intl.NumberFormat("fa-IR").format(n);
 }
 
-function showPage(id,button){
+function showPage(id,btn){
  document.querySelectorAll(".page").forEach(p=>{
   p.classList.remove("active");
  });
@@ -446,7 +401,7 @@ function showPage(id,button){
  document.querySelectorAll(".nav-item").forEach(b=>{
   b.classList.remove("active");
  });
- if(button)button.classList.add("active");
+ if(btn)btn.classList.add("active");
 
  render();
  window.scrollTo(0,0);
@@ -456,9 +411,10 @@ function addScore(){
  const input=document.getElementById("scoreInput");
  const value=Number(input.value);
 
- if(input.value.trim()==="" || !Number.isInteger(value) ||
+ if(input.value.trim()==="" ||
+ !Number.isInteger(value) ||
  value<0 || value>100000){
-  alert("لطفاً یک امتیاز معتبر بین صفر تا ۱۰۰۰۰۰ وارد کن.");
+  alert("یک امتیاز معتبر بین صفر تا ۱۰۰۰۰۰ وارد کن.");
   return;
  }
 
@@ -468,7 +424,7 @@ function addScore(){
   date:new Date().toLocaleString("fa-IR")
  });
 
- saveScores(scores);
+ localStorage.setItem(KEY,JSON.stringify(scores));
  input.value="";
  render();
  alert("امتیاز تمرینی ثبت شد!");
@@ -476,46 +432,47 @@ function addScore(){
 
 function render(){
  const scores=getScores();
- const total=scores.reduce((sum,item)=>sum+item.points,0);
+ const total=scores.reduce((s,x)=>s+x.points,0);
 
- document.getElementById("totalScore").textContent=fa(total);
+ document.getElementById("homeScore").textContent=fa(total);
+ document.getElementById("walletScore").textContent=fa(total);
 
- const history=document.getElementById("scoreHistory");
+ const history=document.getElementById("history");
 
  if(scores.length===0){
   history.innerHTML='<div class="muted">هنوز امتیازی ثبت نشده است.</div>';
  }else{
-  history.innerHTML=scores.slice().reverse().map(item=>
-   `<div class="history-row">
-    <span>${item.date}</span>
-    <strong class="points">${fa(item.points)} امتیاز</strong>
-   </div>`
-  ).join("");
+  history.innerHTML=scores.slice().reverse().map(x=>`
+   <div class="history-row">
+    <span>${x.date}</span>
+    <strong class="points">${fa(x.points)}</strong>
+   </div>
+  `).join("");
  }
 
- const ranking=[
+ const demoPlayers=[
   {name:"بازیکن نمونه ۱",points:850},
   {name:"بازیکن نمونه ۲",points:620},
-  {name:"بازیکن نمونه ۳",points:430},
-  {name:"بازیکن نمونه ۴",points:250}
+  {name:"بازیکن نمونه ۳",points:430}
  ];
 
  const list=[
-  ...ranking,
+  ...demoPlayers,
   {name:"شما",points:total}
  ].sort((a,b)=>b.points-a.points);
 
- const myPosition=list.findIndex(p=>p.name==="شما")+1;
- document.getElementById("myRank").textContent=fa(myPosition);
- document.getElementById("rankBig").textContent=fa(myPosition);
+ const rank=list.findIndex(x=>x.name==="شما")+1;
 
- const html=list.map((p,i)=>`
+ document.getElementById("myRank").textContent=fa(rank);
+ document.getElementById("bigRank").textContent=fa(rank);
+
+ const html=list.map((x,i)=>`
   <div class="rank-row">
    <div class="rank-name">
     <span class="rank-number">#${fa(i+1)}</span>
-    <span>${p.name}</span>
+    <span>${x.name}</span>
    </div>
-   <strong class="points">${fa(p.points)}</strong>
+   <strong class="points">${fa(x.points)}</strong>
   </div>
  `).join("");
 
@@ -525,6 +482,5 @@ function render(){
 
 render();
 </script>
-
 </body>
 </html>
