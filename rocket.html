@@ -8,23 +8,20 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#080713;color:white;
- font-family:Tahoma,Arial;min-height:100vh;
- padding:18px 14px;
+ margin:0;background:#080713;color:#fff;
+ font-family:Tahoma,Arial;padding:18px 13px 35px;
 }
 header{
  max-width:650px;margin:auto;
  display:flex;justify-content:space-between;
- align-items:center;padding:8px 3px 22px;
+ align-items:center;padding:8px 4px 22px;
 }
-.logo{font-size:27px;font-weight:900;color:#b69aff}
+.logo{font-size:29px;font-weight:900;color:#b69aff}
 .back{color:#c6b6ff;text-decoration:none;font-size:12px}
 main{
  max-width:650px;margin:auto;
- padding:17px;border-radius:26px;
- background:linear-gradient(145deg,#19152c,#0f1020);
- border:1px solid #393052;
- box-shadow:0 15px 50px #0008;
+ background:linear-gradient(145deg,#19152c,#0d0e1e);
+ border:1px solid #393052;border-radius:25px;padding:16px;
 }
 .heading{
  display:flex;justify-content:space-between;
@@ -32,14 +29,12 @@ main{
 }
 .heading h2{font-size:18px}
 .pill{
- font-size:10px;color:#bba5ff;
- border:1px solid #55427c;border-radius:20px;
- padding:7px 12px;
+ font-size:10px;color:#c0aaff;
+ border:1px solid #57427f;border-radius:20px;padding:8px 12px;
 }
 .scene{
- height:470px;max-height:62vh;min-height:350px;
- position:relative;overflow:hidden;
- border-radius:21px;border:1px solid #40365f;
+ height:420px;position:relative;overflow:hidden;
+ border-radius:20px;border:1px solid #40365f;
  background:radial-gradient(ellipse at 50% 100%,#30205b,#11152d 65%,#080d1b);
 }
 .stars{
@@ -54,21 +49,14 @@ main{
  animation:stars 7s linear infinite;
 }
 @keyframes stars{to{transform:translateY(400px)}}
-.planet{
- position:absolute;left:-90px;bottom:40px;
- width:180px;height:180px;border-radius:50%;
- background:radial-gradient(circle at 35% 30%,#8270c9,#30245f 60%,#11112d);
- box-shadow:0 0 70px #7655ff55;
-}
-#altitude{
+#number{
  position:absolute;top:24px;left:0;right:0;
- text-align:center;font-size:clamp(35px,10vw,59px);
+ text-align:center;font-size:clamp(38px,11vw,62px);
  font-weight:900;color:#fff;
- text-shadow:0 0 25px #9874ff;
- direction:ltr;
+ text-shadow:0 0 25px #9874ff;direction:ltr;
 }
 .caption{
- position:absolute;top:95px;left:0;right:0;
+ position:absolute;top:100px;left:0;right:0;
  text-align:center;font-size:12px;color:#b6adce;
 }
 .rocket{
@@ -77,38 +65,58 @@ main{
  transform:translate(-50%,-50%);
 }
 .ship{
- position:absolute;inset:0;
- font-size:105px;text-align:center;
+ position:absolute;inset:0;text-align:center;
+ font-size:100px;
  filter:drop-shadow(0 0 22px #a78bfa);
  transform:rotate(-42deg);
 }
 .flame{
- position:absolute;top:128px;left:36px;
- width:29px;height:65px;
+ position:absolute;top:123px;left:37px;
+ width:27px;height:65px;
  background:linear-gradient(#fff,#65dfff 30%,#985aff 70%,transparent);
  clip-path:polygon(15% 0,85% 0,100% 45%,50% 100%,0 45%);
- filter:drop-shadow(0 0 14px #9d68ff);
  animation:fire .18s infinite alternate;
 }
-@keyframes fire{to{transform:scaleY(.7) scaleX(.8)}}
-.hud{
+@keyframes fire{to{transform:scaleY(.7)}}
+.stats{
  display:grid;grid-template-columns:1fr 1fr;
- gap:12px;margin-top:16px;
+ gap:11px;margin-top:14px;
 }
 .stat{
  background:#171329;border:1px solid #342b50;
- border-radius:17px;padding:17px;
+ border-radius:16px;padding:16px;
 }
 .stat span{font-size:11px;color:#aaa1c2}
 .stat strong{display:block;font-size:18px;margin-top:10px}
 #status{color:#72e6bb}
-.note{
- text-align:center;font-size:10px;
- color:#79718f;margin-top:20px;
+.history{
+ margin-top:23px;background:#131126;
+ border:1px solid #332a4c;border-radius:19px;
+ padding:17px;
 }
+.history-head{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:14px;
+}
+.history-head h3{font-size:15px;margin:0}
+.history-head small{color:#9286ae;font-size:10px}
+.history-list{
+ display:flex;flex-direction:column;gap:9px;
+ max-height:220px;overflow:auto;
+}
+.item{
+ display:flex;justify-content:space-between;
+ align-items:center;background:#201a35;
+ padding:13px;border-radius:12px;
+ font-size:12px;
+}
+.item strong{color:#bba2ff;font-size:14px}
+.empty{text-align:center;color:#817795;font-size:12px;padding:18px}
+.footer{text-align:center;color:#6f6688;font-size:10px;margin:20px}
 </style>
 </head>
 <body>
+
 <header>
  <a class="back" href="index.html">← داشبورد</a>
  <div class="logo">BetA.</div>
@@ -122,54 +130,98 @@ main{
 
  <section class="scene">
   <div class="stars" id="stars"></div>
-  <div class="planet"></div>
-
-  <div id="altitude">0</div>
-  <div class="caption">ارتفاع پرواز نمایشی</div>
-
+  <div id="number">3</div>
+  <div class="caption" id="caption">آماده پرواز...</div>
   <div class="rocket" id="rocket">
    <div class="ship">🚀</div>
    <div class="flame"></div>
   </div>
  </section>
 
- <section class="hud">
+ <section class="stats">
   <div class="stat">
-   <span>ارتفاع نمایشی</span>
+   <span>ارتفاع پرواز</span>
    <strong id="height">۰ متر</strong>
   </div>
   <div class="stat">
-   <span>وضعیت پرواز</span>
+   <span>وضعیت</span>
    <strong id="status">آماده‌سازی</strong>
   </div>
  </section>
 
- <div class="note">
- BET A • ROCKET ARCADE EXPERIENCE
- </div>
+ <section class="history">
+  <div class="history-head">
+   <h3>📊 تاریخچه پروازها</h3>
+   <small>FLIGHT HISTORY</small>
+  </div>
+  <div class="history-list" id="history">
+   <div class="empty">هنوز پروازی ثبت نشده است.</div>
+  </div>
+ </section>
 </main>
 
+<div class="footer">BET A • ROCKET EXPERIENCE</div>
+
 <script>
-const rocket=document.getElementById("rocket");
-const altitude=document.getElementById("altitude");
+const number=document.getElementById("number");
 const height=document.getElementById("height");
 const status=document.getElementById("status");
+const caption=document.getElementById("caption");
+const rocket=document.getElementById("rocket");
 const stars=document.getElementById("stars");
+const historyBox=document.getElementById("history");
 
-let seconds=0;
-let startTime=0;
-let lastFrame=0;
+let historyData=[];
+try{
+ historyData=JSON.parse(localStorage.getItem("beta_flights")||"[]");
+ if(!Array.isArray(historyData))historyData=[];
+}catch(e){historyData=[];}
+
+function renderHistory(){
+ historyBox.innerHTML="";
+ if(historyData.length===0){
+  historyBox.innerHTML='<div class="empty">هنوز پروازی ثبت نشده است.</div>';
+  return;
+ }
+ historyData.slice(0,12).forEach((item,index)=>{
+  const row=document.createElement("div");
+  row.className="item";
+  const label=document.createElement("span");
+  label.textContent="پرواز شماره "+(historyData.length-index);
+  const value=document.createElement("strong");
+  value.textContent=item.height+" متر";
+  const time=document.createElement("small");
+  time.style.color="#9286ae";
+  time.textContent=item.duration+" ثانیه";
+  row.append(label,value,time);
+  historyBox.appendChild(row);
+ });
+}
+
+function saveFlight(seconds,meters){
+ historyData.unshift({
+  height:meters,
+  duration:seconds
+ });
+ historyData=historyData.slice(0,12);
+ try{
+  localStorage.setItem("beta_flights",JSON.stringify(historyData));
+ }catch(e){}
+ renderHistory();
+}
 
 function countdown(){
  let n=3;
- altitude.textContent=n;
+ number.textContent=n;
+ caption.textContent="آماده پرواز...";
+ status.textContent="آماده‌سازی";
+ rocket.style.top="70%";
  const timer=setInterval(()=>{
   n--;
   if(n>0){
-   altitude.textContent=n;
+   number.textContent=n;
   }else{
    clearInterval(timer);
-   altitude.textContent="🚀";
    startFlight();
   }
  },1000);
@@ -177,38 +229,47 @@ function countdown(){
 
 function startFlight(){
  status.textContent="در حال پرواز";
- startTime=performance.now();
- lastFrame=startTime;
+ caption.textContent="صعود در فضای بی‌نهایت";
+ const start=performance.now();
+ const flightDuration=18;
+ let lastMeters=0;
 
  function animate(now){
-  const delta=Math.min((now-lastFrame)/1000,.05);
-  lastFrame=now;
-  seconds=(now-startTime)/1000;
+  const elapsed=(now-start)/1000;
+  const progress=Math.min(elapsed/flightDuration,1);
+  const meters=Math.floor(elapsed*12);
 
-  // افزایش آرام و پیوسته ارتفاع
-  const meters=Math.floor(seconds*12);
-  altitude.textContent=meters.toLocaleString("en-US");
+  number.textContent=meters.toLocaleString("en-US");
   height.textContent=meters.toLocaleString("fa-IR")+" متر";
 
-  // حرکت موشک فقط رو به بالا
-  const progress=Math.min(seconds/18,1);
-  const top=70-progress*35;
-  rocket.style.top=top+"%";
+  // صعود تدریجی و یک‌طرفه
+  rocket.style.top=(70-progress*35)+"%";
 
-  // حرکت پس‌زمینه برای حس صعود
-  stars.style.animationDuration="7s";
+  // افزایش سرعت حرکت ستاره‌ها در طول پرواز
+  stars.style.animationDuration=(7-progress*2.5)+"s";
 
-  // پس از رسیدن به ارتفاع مشخص،
-  // حرکت دوربین ادامه پیدا می‌کند.
-  if(progress>=1){
-   stars.style.animationDuration="4s";
+  if(progress<1){
+   requestAnimationFrame(animate);
+  }else{
+   lastMeters=meters;
+   finishFlight(elapsed,lastMeters);
   }
-
-  requestAnimationFrame(animate);
  }
  requestAnimationFrame(animate);
 }
 
+function finishFlight(seconds,meters){
+ status.textContent="پایان پرواز";
+ caption.textContent="پرواز با موفقیت به پایان رسید ✨";
+ saveFlight(seconds.toFixed(1),meters);
+ number.textContent=meters.toLocaleString("en-US");
+
+ setTimeout(()=>{
+  countdown();
+ },3000);
+}
+
+renderHistory();
 countdown();
 </script>
 </body>
