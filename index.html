@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090B18">
+<title>BetA | Luxury Arcade</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+ --bg:#090b18;--panel:#141629;--line:#292b43;
+ --purple:#8965ff;--blue:#36a5ff;--muted:#9295ad;
+}
+body{
+ background:var(--bg);color:#fff;
+ font-family:Vazirmatn,sans-serif;
+ min-height:100vh;padding-bottom:90px;
+}
+.container{width:min(100% - 32px,480px);margin:auto}
+header{
+ padding:22px 0;display:flex;
+ justify-content:space-between;align-items:center;
+}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{
+ width:44px;height:44px;border-radius:15px;
+ display:grid;place-items:center;font-size:23px;
+ background:linear-gradient(135deg,var(--purple),var(--blue));
+ box-shadow:0 0 25px #7957ff55;
+}
+.brand h1{font-size:23px;letter-spacing:1px}
+.brand small{display:block;color:var(--muted);font-size:9px}
+.avatar{
+ width:42px;height:42px;border-radius:50%;
+ background:#20223b;border:1px solid var(--line);
+ display:grid;place-items:center;font-size:19px;
+}
+.welcome{margin:28px 0 22px}
+.eyebrow{color:#a990ff;font-size:11px;letter-spacing:2px}
+.welcome h2{font-size:26px;margin:9px 0}
+.welcome p{color:var(--muted);font-size:12px}
+.balance{
+ background:linear-gradient(120deg,#211b45,#14223e);
+ border:1px solid #55438b;border-radius:22px;
+ padding:21px;margin-bottom:25px;
+ position:relative;overflow:hidden;
+}
+.balance:after{
+ content:"";position:absolute;width:150px;height:150px;
+ border-radius:50%;background:#8062ff20;
+ left:-45px;top:-65px;filter:blur(8px);
+}
+.balance-label{color:#c0b5ed;font-size:12px}
+.balance-number{font-size:31px;font-weight:800;margin:9px 0}
+.balance-number small{font-size:12px;color:#b8b2d8}
+.balance-note{font-size:10px;color:#aaa5c9}
+.section-title{
+ display:flex;justify-content:space-between;
+ align-items:center;margin:26px 0 14px;
+}
+.section-title h3{font-size:16px}
+.section-title span{font-size:10px;color:#a990ff}
+.rocket-card{
+ border:1px solid #37305f;border-radius:23px;
+ padding:18px;
+ background:
+ radial-gradient(ellipse at 50% 45%,#3d287b55,transparent 65%),
+ linear-gradient(145deg,#19172f,#11182c);
+ overflow:hidden;
+}
+.game-top{display:flex;justify-content:space-between;align-items:center}
+.game-top b{font-size:13px}
+.online{font-size:10px;color:#5ee3bd}
+.rocket-scene{
+ height:185px;display:grid;place-items:center;
+ position:relative;
+}
+.orbit{
+ width:145px;height:145px;border-radius:50%;
+ border:1px solid #8065ff55;
+ box-shadow:0 0 45px #7957ff22,inset 0 0 35px #7957ff18;
+ display:grid;place-items:center;
+ animation:pulse 3s infinite ease-in-out;
+}
+.rocket-icon{
+ font-size:65px;
+ filter:drop-shadow(0 0 18px #9b76ff);
+ transform:rotate(-35deg);
+}
+@keyframes pulse{50%{transform:scale(1.06);opacity:.75}}
+.multiplier{text-align:center;font-size:34px;font-weight:800}
+.multiplier small{font-size:15px;color:#a990ff}
+.game-caption{
+ text-align:center;color:var(--muted);
+ font-size:10px;margin-top:5px;
+}
+.primary{
+ width:100%;border:0;border-radius:13px;
+ padding:15px;margin-top:19px;
+ color:#fff;font-family:inherit;font-weight:800;
+ background:linear-gradient(100deg,#7654f5,#368fe9);
+ opacity:.8;cursor:default;
+}
+.games-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.game-tile{
+ padding:18px;border-radius:17px;
+ background:var(--panel);border:1px solid var(--line);
+}
+.symbol{font-size:27px;margin-bottom:12px}
+.game-tile h4{font-size:13px}
+.game-tile p{font-size:10px;color:var(--muted);margin-top:5px}
+.notice{
+ margin-top:20px;padding:13px;border-radius:13px;
+ border:1px solid var(--line);
+ color:var(--muted);font-size:10px;line-height:2;
+ background:#111426;
+}
+nav{
+ position:fixed;bottom:0;left:0;right:0;
+ background:#101222ee;backdrop-filter:blur(18px);
+ border-top:1px solid var(--line);
+ display:flex;justify-content:space-around;
+ padding:13px 5px calc(13px + env(safe-area-inset-bottom));
+ z-index:5;
+}
+nav a{text-decoration:none;color:#8588a2;font-size:10px;text-align:center}
+nav a b{display:block;font-size:19px;margin-bottom:4px}
+nav a.active{color:#aa91ff}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+ <div class="brand">
+  <div class="logo">✦</div>
+  <div><h1>BetA</h1><small>LUXURY ARCADE</small></div>
+ </div>
+ <div class="avatar">♙</div>
+</header>
+
+<section class="welcome">
+ <div class="eyebrow">WELCOME TO BETA</div>
+ <h2>به دنیای BetA خوش آمدی.</h2>
+ <p>تجربه‌ای متفاوت در یک فضای اختصاصی.</p>
+</section>
+
+<section class="balance">
+ <div class="balance-label">موجودی</div>
+ <div class="balance-number">0 <small>POINTS</small></div>
+ <div class="balance-note">اعتبار داخل بازی</div>
+</section>
+
+<div class="section-title">
+ <h3>بازی ویژه</h3>
+ <span>FEATURED GAME</span>
+</div>
+
+<section class="rocket-card">
+ <div class="game-top">
+  <b>🚀 ROCKET ARENA</b>
+  <span class="online">● ONLINE</span>
+ </div>
+ <div class="rocket-scene">
+  <div class="orbit"><div class="rocket-icon">🚀</div></div>
+ </div>
+ <div class="multiplier">1.00<small>x</small></div>
+ <div class="game-caption">به‌زودی آغاز می‌شود</div>
+ <button class="primary" disabled>به‌زودی</button>
+</section>
+
+<div class="section-title" id="games">
+ <h3>بازی‌های BetA</h3>
+ <span>ARCADE</span>
+</div>
+
+<section class="games-grid">
+ <div class="game-tile">
+  <div class="symbol">💎</div>
+  <h4>MINES</h4>
+  <p>به‌زودی</p>
+ </div>
+ <div class="game-tile">
+  <div class="symbol">🎯</div>
+  <h4>CIRCLE</h4>
+  <p>به‌زودی</p>
+ </div>
+</section>
+
+<div class="notice">
+ BetA یک محیط بازی و بت دارای واریز و برداشت رمز ارزی
+ اعتبار داخل بازی قابل برداشت است
+</div>
+
+</div>
+
+<nav>
+ <a class="active" href="#"><b>⌂</b>خانه</a>
+ <a href="#games"><b>♧</b>بازی‌ها</a>
+ <a href="#games"><b>♛</b>رتبه‌بندی</a>
+ <a href="#"><b>♙</b>پروفایل</a>
+</nav>
+
+</body>
+</html>
