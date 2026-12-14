@@ -2,206 +2,398 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090B18">
-<title>BetA | Luxury Arcade</title>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{
- --bg:#090b18;--panel:#141629;--line:#292b43;
- --purple:#8965ff;--blue:#36a5ff;--muted:#9295ad;
-}
-body{
- background:var(--bg);color:#fff;
- font-family:Vazirmatn,sans-serif;
- min-height:100vh;padding-bottom:90px;
-}
-.container{width:min(100% - 32px,480px);margin:auto}
-header{
- padding:22px 0;display:flex;
- justify-content:space-between;align-items:center;
-}
-.brand{display:flex;align-items:center;gap:11px}
-.logo{
- width:44px;height:44px;border-radius:15px;
- display:grid;place-items:center;font-size:23px;
- background:linear-gradient(135deg,var(--purple),var(--blue));
- box-shadow:0 0 25px #7957ff55;
-}
-.brand h1{font-size:23px;letter-spacing:1px}
-.brand small{display:block;color:var(--muted);font-size:9px}
-.avatar{
- width:42px;height:42px;border-radius:50%;
- background:#20223b;border:1px solid var(--line);
- display:grid;place-items:center;font-size:19px;
-}
-.welcome{margin:28px 0 22px}
-.eyebrow{color:#a990ff;font-size:11px;letter-spacing:2px}
-.welcome h2{font-size:26px;margin:9px 0}
-.welcome p{color:var(--muted);font-size:12px}
-.balance{
- background:linear-gradient(120deg,#211b45,#14223e);
- border:1px solid #55438b;border-radius:22px;
- padding:21px;margin-bottom:25px;
- position:relative;overflow:hidden;
-}
-.balance:after{
- content:"";position:absolute;width:150px;height:150px;
- border-radius:50%;background:#8062ff20;
- left:-45px;top:-65px;filter:blur(8px);
-}
-.balance-label{color:#c0b5ed;font-size:12px}
-.balance-number{font-size:31px;font-weight:800;margin:9px 0}
-.balance-number small{font-size:12px;color:#b8b2d8}
-.balance-note{font-size:10px;color:#aaa5c9}
-.section-title{
- display:flex;justify-content:space-between;
- align-items:center;margin:26px 0 14px;
-}
-.section-title h3{font-size:16px}
-.section-title span{font-size:10px;color:#a990ff}
-.rocket-card{
- border:1px solid #37305f;border-radius:23px;
- padding:18px;
- background:
- radial-gradient(ellipse at 50% 45%,#3d287b55,transparent 65%),
- linear-gradient(145deg,#19172f,#11182c);
- overflow:hidden;
-}
-.game-top{display:flex;justify-content:space-between;align-items:center}
-.game-top b{font-size:13px}
-.online{font-size:10px;color:#5ee3bd}
-.rocket-scene{
- height:185px;display:grid;place-items:center;
- position:relative;
-}
-.orbit{
- width:145px;height:145px;border-radius:50%;
- border:1px solid #8065ff55;
- box-shadow:0 0 45px #7957ff22,inset 0 0 35px #7957ff18;
- display:grid;place-items:center;
- animation:pulse 3s infinite ease-in-out;
-}
-.rocket-icon{
- font-size:65px;
- filter:drop-shadow(0 0 18px #9b76ff);
- transform:rotate(-35deg);
-}
-@keyframes pulse{50%{transform:scale(1.06);opacity:.75}}
-.multiplier{text-align:center;font-size:34px;font-weight:800}
-.multiplier small{font-size:15px;color:#a990ff}
-.game-caption{
- text-align:center;color:var(--muted);
- font-size:10px;margin-top:5px;
-}
-.primary{
- width:100%;border:0;border-radius:13px;
- padding:15px;margin-top:19px;
- color:#fff;font-family:inherit;font-weight:800;
- background:linear-gradient(100deg,#7654f5,#368fe9);
- opacity:.8;cursor:default;
-}
-.games-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.game-tile{
- padding:18px;border-radius:17px;
- background:var(--panel);border:1px solid var(--line);
-}
-.symbol{font-size:27px;margin-bottom:12px}
-.game-tile h4{font-size:13px}
-.game-tile p{font-size:10px;color:var(--muted);margin-top:5px}
-.notice{
- margin-top:20px;padding:13px;border-radius:13px;
- border:1px solid var(--line);
- color:var(--muted);font-size:10px;line-height:2;
- background:#111426;
-}
-nav{
- position:fixed;bottom:0;left:0;right:0;
- background:#101222ee;backdrop-filter:blur(18px);
- border-top:1px solid var(--line);
- display:flex;justify-content:space-around;
- padding:13px 5px calc(13px + env(safe-area-inset-bottom));
- z-index:5;
-}
-nav a{text-decoration:none;color:#8588a2;font-size:10px;text-align:center}
-nav a b{display:block;font-size:19px;margin-bottom:4px}
-nav a.active{color:#aa91ff}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090817">
+  <title>BetA | Luxury Arcade</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      color: #fff;
+      min-height: 100vh;
+      padding-bottom: 100px;
+      background:
+        radial-gradient(ellipse at 85% 0%, #302064 0%, transparent 35%),
+        radial-gradient(ellipse at 0% 40%, #111d48 0%, transparent 35%),
+        #090817;
+    }
+
+    .container {
+      width: min(100% - 32px, 480px);
+      margin: auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 25px 0;
+    }
+
+    .logo {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, #a78bfa, #54c7ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .profile {
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #7854e9, #287fce);
+      font-size: 20px;
+      box-shadow: 0 5px 25px #6245d455;
+    }
+
+    .welcome {
+      margin: 18px 0 24px;
+    }
+
+    .welcome h1 {
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .welcome p {
+      color: #9c9ab7;
+      margin-top: 7px;
+      font-size: 13px;
+    }
+
+    .balance-card {
+      position: relative;
+      overflow: hidden;
+      padding: 24px;
+      border-radius: 25px;
+      border: 1px solid #ffffff20;
+      background: linear-gradient(120deg, #29205a, #172b58 65%, #17234a);
+      box-shadow: 0 15px 40px #0005;
+    }
+
+    .balance-card::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: #9b76ff20;
+      left: -60px;
+      top: -90px;
+    }
+
+    .balance-label {
+      color: #c5c2e8;
+      font-size: 14px;
+    }
+
+    .balance-value {
+      font-size: 36px;
+      font-weight: 900;
+      margin-top: 9px;
+    }
+
+    .balance-note {
+      color: #aaa7ca;
+      font-size: 11px;
+      margin-top: 8px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 30px 0 15px;
+    }
+
+    .section-heading h2 {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .section-heading span {
+      color: #8885aa;
+      font-size: 11px;
+    }
+
+    .rocket-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 215px;
+      border-radius: 25px;
+      padding: 22px;
+      background:
+        radial-gradient(circle at 75% 45%, #7544d855, transparent 35%),
+        linear-gradient(120deg, #191533, #111e40);
+      border: 1px solid #8870ff40;
+      box-shadow: 0 12px 35px #0005;
+    }
+
+    .rocket-card::before {
+      content: "✦       ·       ✧       ·       ✦";
+      position: absolute;
+      color: #b6a8ff66;
+      font-size: 19px;
+      top: 20px;
+      left: 15px;
+      letter-spacing: 7px;
+    }
+
+    .rocket-content {
+      position: relative;
+      z-index: 1;
+      max-width: 70%;
+    }
+
+    .game-tag {
+      display: inline-block;
+      color: #c7b9ff;
+      background: #8a64e929;
+      border: 1px solid #a68aff45;
+      border-radius: 30px;
+      padding: 5px 11px;
+      font-size: 10px;
+      margin-bottom: 12px;
+    }
+
+    .rocket-card h3 {
+      font-size: 27px;
+      font-weight: 900;
+    }
+
+    .rocket-card p {
+      color: #aaa8c6;
+      font-size: 12px;
+      margin-top: 7px;
+      line-height: 1.9;
+    }
+
+    .play-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 18px;
+      padding: 11px 23px;
+      border-radius: 12px;
+      color: white;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+      background: linear-gradient(100deg, #8659ed, #358fe5);
+      box-shadow: 0 6px 22px #7656df55;
+      transition: .2s;
+    }
+
+    .play-button:active {
+      transform: scale(.96);
+    }
+
+    .rocket-art {
+      position: absolute;
+      left: 17px;
+      bottom: 25px;
+      font-size: 78px;
+      transform: rotate(-35deg);
+      filter: drop-shadow(0 0 20px #9b78ff);
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+    }
+
+    .game-box {
+      min-height: 140px;
+      border-radius: 20px;
+      padding: 17px;
+      border: 1px solid #ffffff15;
+      background: linear-gradient(145deg, #1d1b3c, #11172d);
+    }
+
+    .game-icon {
+      font-size: 31px;
+      margin-bottom: 12px;
+    }
+
+    .game-box h3 {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .game-box p {
+      color: #9390ad;
+      font-size: 10px;
+      margin-top: 5px;
+    }
+
+    .soon {
+      display: inline-block;
+      color: #a9a2c9;
+      font-size: 9px;
+      margin-top: 10px;
+      padding: 4px 8px;
+      border-radius: 20px;
+      background: #ffffff10;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 13px 8px calc(13px + env(safe-area-inset-bottom));
+      background: #100e20ee;
+      border-top: 1px solid #ffffff15;
+      backdrop-filter: blur(18px);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      color: #85819e;
+      font-size: 10px;
+      text-decoration: none;
+      min-width: 55px;
+    }
+
+    .nav-icon {
+      font-size: 21px;
+    }
+
+    .nav-item.active {
+      color: #a98aff;
+    }
+
+    .footer {
+      text-align: center;
+      color: #625f7b;
+      font-size: 10px;
+      margin-top: 35px;
+    }
+  </style>
 </head>
+
 <body>
-<div class="container">
 
-<header>
- <div class="brand">
-  <div class="logo">✦</div>
-  <div><h1>BetA</h1><small>LUXURY ARCADE</small></div>
- </div>
- <div class="avatar">♙</div>
-</header>
+  <main class="container">
 
-<section class="welcome">
- <div class="eyebrow">WELCOME TO BETA</div>
- <h2>به دنیای BetA خوش آمدی.</h2>
- <p>تجربه‌ای متفاوت در یک فضای اختصاصی.</p>
-</section>
+    <header>
+      <div class="logo">BetA.</div>
+      <div class="profile">👤</div>
+    </header>
 
-<section class="balance">
- <div class="balance-label">موجودی</div>
- <div class="balance-number">0 <small>POINTS</small></div>
- <div class="balance-note">اعتبار داخل بازی</div>
-</section>
+    <section class="welcome">
+      <h1>خوش اومدی 👋</h1>
+      <p>به دنیای بازی‌های BetA خوش اومدی.</p>
+    </section>
 
-<div class="section-title">
- <h3>بازی ویژه</h3>
- <span>FEATURED GAME</span>
-</div>
+    <section class="balance-card" id="balance">
+      <div class="balance-label">موجودی</div>
+      <div class="balance-value">۰</div>
+      <div class="balance-note">
+        موجودی نمایشی نسخه آزمایشی
+      </div>
+    </section>
 
-<section class="rocket-card">
- <div class="game-top">
-  <b>🚀 ROCKET ARENA</b>
-  <span class="online">● ONLINE</span>
- </div>
- <div class="rocket-scene">
-  <div class="orbit"><div class="rocket-icon">🚀</div></div>
- </div>
- <div class="multiplier">1.00<small>x</small></div>
- <div class="game-caption">به‌زودی آغاز می‌شود</div>
- <button class="primary" disabled>به‌زودی</button>
-</section>
+    <section>
+      <div class="section-heading">
+        <h2>بازی ویژه</h2>
+        <span>FEATURED GAME</span>
+      </div>
 
-<div class="section-title" id="games">
- <h3>بازی‌های BetA</h3>
- <span>ARCADE</span>
-</div>
+      <div class="rocket-card">
+        <div class="rocket-content">
+          <span class="game-tag">بازی ویژه</span>
+          <h3>Rocket</h3>
+          <p>
+            آماده پرواز شو و تجربه‌ای متفاوت از بازی راکت داشته باش.
+          </p>
+          <a class="play-button" href="rocket.html">
+            ورود به بازی
+          </a>
+        </div>
 
-<section class="games-grid">
- <div class="game-tile">
-  <div class="symbol">💎</div>
-  <h4>MINES</h4>
-  <p>به‌زودی</p>
- </div>
- <div class="game-tile">
-  <div class="symbol">🎯</div>
-  <h4>CIRCLE</h4>
-  <p>به‌زودی</p>
- </div>
-</section>
+        <div class="rocket-art">🚀</div>
+      </div>
+    </section>
 
-<div class="notice">
- BetA یک محیط بازی و بت دارای واریز و برداشت رمز ارزی
- اعتبار داخل بازی قابل برداشت است
-</div>
+    <section>
+      <div class="section-heading">
+        <h2>بازی‌های دیگر</h2>
+        <span>MORE GAMES</span>
+      </div>
 
-</div>
+      <div class="games-grid">
 
-<nav>
- <a class="active" href="#"><b>⌂</b>خانه</a>
- <a href="#games"><b>♧</b>بازی‌ها</a>
- <a href="#games"><b>♛</b>رتبه‌بندی</a>
- <a href="#"><b>♙</b>پروفایل</a>
-</nav>
+        <div class="game-box">
+          <div class="game-icon">💎</div>
+          <h3>Mines</h3>
+          <p>یک بازی فکری و هیجان‌انگیز</p>
+          <span class="soon">به‌زودی</span>
+        </div>
+
+        <div class="game-box">
+          <div class="game-icon">🎯</div>
+          <h3>Circle</h3>
+          <p>یک تجربه متفاوت در BetA</p>
+          <span class="soon">به‌زودی</span>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="footer">
+      BetA © 2026
+    </div>
+
+  </main>
+
+  <nav class="bottom-nav">
+
+    <a class="nav-item active" href="index.html">
+      <span class="nav-icon">⌂</span>
+      <span>خانه</span>
+    </a>
+
+    <a class="nav-item" href="rocket.html">
+      <span class="nav-icon">🚀</span>
+      <span>بازی‌ها</span>
+    </a>
+
+    <a class="nav-item" href="#balance">
+      <span class="nav-icon">◈</span>
+      <span>موجودی</span>
+    </a>
+
+    <a class="nav-item" href="#profile">
+      <span class="nav-icon">☻</span>
+      <span>پروفایل</span>
+    </a>
+
+  </nav>
 
 </body>
 </html>
